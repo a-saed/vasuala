@@ -23,7 +23,9 @@ const SCENES: { key: SceneName; label: string; shortcut: string }[] = [
   { key: 'terrain',      label: 'Terrain',   shortcut: '4' },
   { key: 'tunnel',       label: 'Tunnel',    shortcut: '5' },
   { key: 'particles',    label: 'Particles', shortcut: '6' },
-  { key: 'glitch',       label: 'Glitch',    shortcut: '7' },
+  { key: 'glitch',            label: 'Glitch',    shortcut: '7' },
+  { key: 'particle_universe', label: 'Universe',  shortcut: '8' },
+  { key: 'morphing_entity',   label: 'Entity',    shortcut: '9' },
 ]
 
 function Divider() {
@@ -59,7 +61,7 @@ export function HUD({
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return
       const n = parseInt(e.key)
-      if (n >= 1 && n <= 7) {
+      if (n >= 1 && n <= 9) {
         onConfigChange({ ...config, scene: SCENES[n - 1].key })
         return
       }

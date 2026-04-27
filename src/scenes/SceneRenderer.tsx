@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { EffectComposer, Bloom, ChromaticAberration, Vignette, Noise } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import { Vector2 } from 'three'
@@ -11,6 +11,8 @@ import { PlasmaScene }       from './plasma/PlasmaScene'
 import { WormholeScene }     from './wormhole/WormholeScene'
 import { KaleidoscopeScene } from './kaleidoscope/KaleidoscopeScene'
 import { TerrainScene }      from './terrain/TerrainScene'
+import { ParticleUniverse }  from './particles3d/ParticleUniverse'
+import { MorphingEntity }    from './entity/MorphingEntity'
 
 interface SceneRendererProps {
   sceneProps: SceneProps
@@ -26,8 +28,10 @@ function ActiveScene(props: SceneProps & { sceneName: string }) {
     case 'plasma':       return <PlasmaScene       {...rest} />
     case 'wormhole':     return <WormholeScene     {...rest} />
     case 'kaleidoscope': return <KaleidoscopeScene {...rest} />
-    case 'terrain':      return <TerrainScene      {...rest} />
-    default:             return <PlasmaScene       {...rest} />
+    case 'terrain':           return <TerrainScene      {...rest} />
+    case 'particle_universe': return <ParticleUniverse  {...rest} />
+    case 'morphing_entity':   return <MorphingEntity    {...rest} />
+    default:                  return <PlasmaScene       {...rest} />
   }
 }
 
@@ -59,6 +63,19 @@ function Effects({ sceneProps, config }: { sceneProps: SceneProps; config: Visua
   )
 }
 
+function CameraReset({ scene }: { scene: string }) {
+  const { camera } = useThree()
+
+  useEffect(() => {
+    if (scene !== 'morphing_entity') {
+      camera.position.set(0, 0, 1)
+      camera.lookAt(0, 0, 0)
+    }
+  }, [scene, camera])
+
+  return null
+}
+
 const FADE_MS = 250
 
 export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
@@ -86,6 +103,7 @@ export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
         gl={{ antialias: false, powerPreference: 'high-performance' }}
       >
         <color attach="background" args={['#000000']} />
+        <CameraReset scene={displayScene} />
         <ActiveScene {...sceneProps} sceneName={displayScene} />
         <Effects sceneProps={sceneProps} config={config} />
       </Canvas>
