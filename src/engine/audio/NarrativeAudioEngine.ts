@@ -91,7 +91,7 @@ export class NarrativeAudioEngine {
     this.prevBeatPhase = beatPhase
   }
 
-  private _updateDrop(presence: number, nowMs: number): void {
+  private _updateDrop(_presence: number, nowMs: number): void {
     if (this.micro.length < 60) { this.drop = false; return }
 
     if (nowMs > this.dropCooldownUntil) {
