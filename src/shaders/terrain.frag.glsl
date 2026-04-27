@@ -1,3 +1,5 @@
+#include "./utils.glsl"
+
 varying vec2 vUv;
 
 uniform float u_time;
@@ -6,30 +8,24 @@ uniform float u_mid;
 uniform float u_high;
 uniform float u_intensity;
 uniform float u_beatImpulse;
+uniform float u_tension;
+uniform float u_release;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
 
-// Value noise
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-float smoothHash(vec2 p) {
-  vec2 i = floor(p); vec2 f = fract(p);
-  f = f*f*(3.0-2.0*f);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
-}
-float fbm(vec2 p) {
-  float v=0.0, a=0.5;
-  for(int i=0;i<5;i++){ v+=smoothHash(p)*a; p=p*2.01+vec2(5.2,1.3); a*=0.5; }
+// 5-octave FBM for terrain (preserves visual quality over the 4-octave utils version)
+float terrainFbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { v += _smoothHash(p) * a; p = p * 2.01 + vec2(5.2, 1.3); a *= 0.5; }
   return v;
 }
 
 // Height field
 float terrainH(vec2 xz) {
   float drift = u_time * (0.04 + u_mid * 0.04);
-  float h = fbm(xz * 0.35 + drift) * 2.0;
-  h += fbm(xz * 1.2  + drift * 2.0) * 0.4;
+  float h = terrainFbm(xz * 0.35 + drift) * 2.0;
+  h += terrainFbm(xz * 1.2  + drift * 2.0) * 0.4;
   float bassAmp = 2.5 + u_bass * u_intensity * 5.0 + u_beatImpulse * 2.0;
   return h * bassAmp;
 }
