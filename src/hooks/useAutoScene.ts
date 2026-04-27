@@ -1,44 +1,43 @@
 import { useRef, useEffect } from 'react'
-import type { VisualConfig, SceneName, PaletteName } from '@/types/audio'
-import { PALETTE_NAMES } from '@/lib/palettes'
-
-const SCENES: SceneName[] = [
-  'plasma', 'wormhole', 'kaleidoscope', 'terrain', 'tunnel', 'particles', 'glitch',
-]
-
-const SCENE_CHANGE_COOLDOWN_MS = 8000
-const PALETTE_CHANGE_EVERY_N_SCENES = 3
+import type { VisualConfig } from '@/types/audio'
+import type { NarrativeState } from '@/types/narrative'
+import { NarrativeDirector } from '@/engine/narrative/NarrativeDirector'
 
 export function useAutoScene(
   drop: boolean,
   _energy: number,
+  narrative: NarrativeState,
   config: VisualConfig,
   onConfigChange: (c: VisualConfig) => void,
 ) {
-  const lastSceneChangeRef  = useRef(0)
-  const sceneChangeCountRef = useRef(0)
-  const prevDropRef         = useRef(false)
+  const directorRef  = useRef<NarrativeDirector | null>(null)
+  const startMsRef   = useRef<number>(0)
+
+  if (directorRef.current === null) {
+    directorRef.current = new NarrativeDirector()
+    startMsRef.current  = Date.now()
+  }
 
   useEffect(() => {
     if (!config.autopilot) return
-    if (!drop || prevDropRef.current) { prevDropRef.current = drop; return }
-    prevDropRef.current = drop
 
-    const now = Date.now()
-    if (now - lastSceneChangeRef.current < SCENE_CHANGE_COOLDOWN_MS) return
+    const director = directorRef.current!
+    const nowMs    = Date.now() - startMsRef.current
 
-    lastSceneChangeRef.current = now
-    sceneChangeCountRef.current += 1
+    director.update(narrative.phase, drop, nowMs)
 
-    const currentIdx = SCENES.indexOf(config.scene)
-    const nextScene  = SCENES[(currentIdx + 1) % SCENES.length]
+    const nextScene   = director.scene
+    const nextPalette = director.palette
 
-    let nextPalette: PaletteName = config.palette
-    if (sceneChangeCountRef.current % PALETTE_CHANGE_EVERY_N_SCENES === 0) {
-      const pIdx    = PALETTE_NAMES.indexOf(config.palette)
-      nextPalette   = PALETTE_NAMES[(pIdx + 1) % PALETTE_NAMES.length]
+    if (nextScene !== config.scene || nextPalette !== config.palette) {
+      onConfigChange({ ...config, scene: nextScene, palette: nextPalette })
     }
+  }, [drop, narrative.phase, config, onConfigChange])
 
-    onConfigChange({ ...config, scene: nextScene, palette: nextPalette })
-  }, [drop, config, onConfigChange])
+  useEffect(() => {
+    if (!config.autopilot) {
+      directorRef.current?.reset()
+      startMsRef.current = Date.now()
+    }
+  }, [config.autopilot])
 }

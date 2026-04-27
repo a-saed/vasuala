@@ -22,7 +22,6 @@ export default function App() {
     narrative, isRunning, error, start, stop,
   } = useAudioEngine()
 
-  // @ts-expect-error — updated in Task 5
   useAutoScene(drop, energy, narrative, config, setConfig)
 
   const onMicStart   = useCallback(() => start('microphone'), [start])
