@@ -6,7 +6,7 @@ import type { SceneProps } from "@/types/audio";
 import vert from "@/shaders/particles3d.vert.glsl";
 import frag from "@/shaders/particles3d.frag.glsl";
 
-const COUNT = 300_000;
+const COUNT = 80_000;
 
 export function ParticleUniverse({
   bands,
