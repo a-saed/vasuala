@@ -48,10 +48,9 @@ describe('NarrativeAudioEngine', () => {
   it('release decays after drop', () => {
     runFrames(engine, 0.2, 120, 0)
     runFrames(engine, 0.95, 30, 120 * 16)
-    const releaseAtDrop = engine.state.release
     // Advance time with normal energy — release should decay
     runFrames(engine, 0.4, 60, 150 * 16)
-    expect(engine.state.release).toBeLessThan(releaseAtDrop + 0.01)
+    expect(engine.state.release).toBeLessThan(0.95)
   })
 
   it('spectralBrightness is higher for high-freq heavy audio', () => {

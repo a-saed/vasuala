@@ -44,7 +44,7 @@ export class NarrativeAudioEngine {
   update(bands: AudioBands, beatPhase: number, nowMs: number, dtSec: number): void {
     this._push(bands.presence)
     this._updateBeatImpulse(beatPhase, dtSec)
-    this._updateDrop(bands.presence, nowMs)
+    this._updateDrop(nowMs)
     this._updateSpectralBrightness(bands)
     this._updatePhase(nowMs)
     this._updateTension(dtSec)
@@ -91,7 +91,7 @@ export class NarrativeAudioEngine {
     this.prevBeatPhase = beatPhase
   }
 
-  private _updateDrop(_presence: number, nowMs: number): void {
+  private _updateDrop(nowMs: number): void {
     if (this.micro.length < 60) { this.drop = false; return }
 
     if (nowMs > this.dropCooldownUntil) {
@@ -109,7 +109,7 @@ export class NarrativeAudioEngine {
   private _updateSpectralBrightness(bands: AudioBands): void {
     const weighted = bands.bass * 0.1 + bands.mid * 0.4 + bands.high * 0.9
     const total    = bands.bass + bands.mid + bands.high
-    this._spectralBrightness = total > 0 ? weighted / (total + 0.001) : 0
+    this._spectralBrightness = total > 0 ? Math.min(1, (weighted / (total + 0.001)) / 0.9) : 0
   }
 
   private _updatePhase(nowMs: number): void {
@@ -119,7 +119,7 @@ export class NarrativeAudioEngine {
       return
     }
 
-    if (this.meso.length < 300) return
+    if (this.meso.length < 600) return
 
     if (nowMs - this._phaseSinceMs < PHASE_MIN_HOLD_MS) return
 
@@ -139,6 +139,8 @@ export class NarrativeAudioEngine {
       next = 'building'
     } else if (mesoSlope < -0.02 && (this._phase === 'peak' || this._phase === 'drop')) {
       next = 'falling'
+    } else if (mesoSlope > 0.02 && this._phase === 'falling') {
+      next = 'building'
     } else {
       next = this._phase
     }
