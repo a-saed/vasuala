@@ -20,6 +20,7 @@ import { KaleidoscopeScene } from "./kaleidoscope/KaleidoscopeScene";
 import { TerrainScene } from "./terrain/TerrainScene";
 import { ParticleUniverse } from "./particles3d/ParticleUniverse";
 import { MorphingEntity } from "./entity/MorphingEntity";
+import { BackgroundParticles } from "./BackgroundParticles";
 
 interface SceneRendererProps {
   sceneProps: SceneProps;
@@ -140,6 +141,17 @@ export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
           tension={sceneProps.tension}
           release={sceneProps.release}
           activeScene={displayScene}
+        />
+        <BackgroundParticles
+          bass={sceneProps.bands.bass}
+          mid={sceneProps.bands.mid}
+          high={sceneProps.bands.high}
+          beatImpulse={sceneProps.beatImpulse}
+          intensity={sceneProps.intensity}
+          tension={sceneProps.tension}
+          release={sceneProps.release}
+          phase={sceneProps.phase}
+          palette={sceneProps.palette}
         />
         <ActiveScene {...sceneProps} sceneName={displayScene} />
         <Effects sceneProps={sceneProps} config={config} />

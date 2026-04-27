@@ -58,6 +58,7 @@ export function ParticleUniverse({
     u_beatImpulse: { value: 0 },
     u_tension:     { value: 0 },
     u_release:     { value: 0 },
+    u_opacity:     { value: 1.0 },
     u_color0: { value: new THREE.Color(palette[0]) },
     u_color1: { value: new THREE.Color(palette[1]) },
     u_color2: { value: new THREE.Color(palette[2]) },

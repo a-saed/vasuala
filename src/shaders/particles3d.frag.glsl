@@ -3,6 +3,7 @@ uniform vec3  u_color1;
 uniform vec3  u_color2;
 uniform float u_beatImpulse;
 uniform float u_release;
+uniform float u_opacity;
 
 varying float vBrightness;
 varying float vSpeed;
@@ -25,5 +26,5 @@ void main() {
   col *= 1.0 + u_release * 0.6;
   col += u_beatImpulse * u_color2 * 0.4;
 
-  gl_FragColor = vec4(col * alpha, alpha);
+  gl_FragColor = vec4(col * alpha * u_opacity, alpha * u_opacity);
 }
