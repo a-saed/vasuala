@@ -1,5 +1,8 @@
 #include "./utils.glsl"
 
+uniform sampler2D u_prevFrame;
+uniform float     u_feedback;
+
 varying vec2 vUv;
 
 uniform float u_time;
@@ -47,5 +50,15 @@ void main() {
   col += u_release * u_color2 * 0.2;
   col *= 0.75 + u_bass * u_intensity * 0.9;
   col  = clamp(col, 0.0, 2.5);
+  // Feedback: blend in previous frame with subtle UV drift
+  vec2 feedUv = (vUv - 0.5) * (1.0 - 0.004 - u_bass * 0.002) + 0.5;
+  feedUv     += vec2(sin(vUv.y * 8.0 + u_time * 0.3) * 0.0008, 0.0);
+  feedUv      = clamp(feedUv, 0.0, 1.0);
+  vec3 prev   = texture2D(u_prevFrame, feedUv).rgb;
+
+  // Beat/drop resets feedback to keep things fresh
+  float fbAmt = u_feedback * (1.0 - u_beatImpulse * 0.6) * (1.0 - u_release * 0.4);
+  col = mix(col, prev, clamp(fbAmt, 0.0, 0.92));
+
   gl_FragColor = vec4(col, 1.0);
 }
