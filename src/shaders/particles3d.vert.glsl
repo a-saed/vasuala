@@ -52,5 +52,5 @@ void main() {
 
   vec4 mvPos   = modelViewMatrix * vec4(pos, 1.0);
   gl_Position  = projectionMatrix * mvPos;
-  gl_PointSize = max(1.0, (2.0 + u_bass * u_intensity + u_release * 1.5) * 380.0 / (-mvPos.z));
+  gl_PointSize = clamp((1.5 + u_bass * u_intensity * 1.5 + u_release) / (-mvPos.z) * 8.0, 1.0, 6.0);
 }
