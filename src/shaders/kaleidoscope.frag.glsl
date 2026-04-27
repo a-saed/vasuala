@@ -12,6 +12,7 @@ uniform float u_tension;
 uniform float u_release;
 uniform sampler2D u_prevFrame;
 uniform float     u_feedback;
+uniform float u_drift_slow;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
@@ -23,7 +24,7 @@ void main() {
   float dist  = length(p);
   float angle = atan(p.y, p.x);
 
-  float segs     = 6.0 + floor(u_bass * u_intensity * 6.0 + u_beatImpulse * 2.0);
+  float segs     = 6.0 + floor(u_drift_slow * 7.0 + u_bass * u_intensity * 3.0 + u_beatImpulse * 1.5);
   float segAngle = PI / segs;
 
   float a = mod(angle, segAngle * 2.0);

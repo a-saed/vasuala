@@ -29,6 +29,7 @@ export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tens
     u_color2:      { value: new THREE.Color(palette[2]) },
     u_prevFrame:   { value: null as THREE.Texture | null },
     u_feedback:    { value: 0.86 },
+    u_drift_slow:  { value: 0 },
   }), [])  // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -69,6 +70,10 @@ export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tens
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
     u.u_prevFrame.value   = pp.read.texture
+
+    const t = clock.getElapsedTime()
+    const driftSpeed = 0.6 + tension * 0.9
+    u.u_drift_slow.value = Math.sin(t * driftSpeed * Math.PI * 2 / 60) * 0.5 + 0.5
 
     gl.setRenderTarget(pp.write)
     gl.clear()
