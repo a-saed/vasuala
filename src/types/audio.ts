@@ -1,9 +1,9 @@
 export interface AudioBands {
-  bass: number      // 0.0–1.0, sub 20–250Hz
-  mid: number       // 0.0–1.0, 250Hz–4kHz
-  high: number      // 0.0–1.0, 4kHz–20kHz
-  presence: number  // 0.0–1.0, overall loudness/RMS
-  raw: Float32Array // raw frequency data
+  bass: number      // 0.0–1.0
+  mid: number       // 0.0–1.0
+  high: number      // 0.0–1.0
+  presence: number  // 0.0–1.0 overall RMS
+  raw: Float32Array
 }
 
 export interface AudioEngineState {
@@ -12,14 +12,43 @@ export interface AudioEngineState {
   error: string | null
 }
 
-export type SceneName = 'tunnel' | 'particles' | 'glitch'
+export type SceneName =
+  | 'tunnel'
+  | 'particles'
+  | 'glitch'
+  | 'plasma'
+  | 'wormhole'
+  | 'kaleidoscope'
+  | 'terrain'
 
-export type PaletteName = 'acid' | 'void' | 'neon' | 'infrared' | 'mono'
+export type PaletteName =
+  | 'acid'
+  | 'void'
+  | 'neon'
+  | 'infrared'
+  | 'mono'
+  | 'sunset'
+  | 'ocean'
+  | 'techno'
+  | 'fire'
+  | 'ultraviolet'
 
 export interface VisualConfig {
   scene: SceneName
   palette: PaletteName
   intensity: number  // 0.0–1.0
   bloom: number      // 0.0–1.0
-  strobe: boolean    // safety strobe guard
+  autopilot: boolean
+}
+
+// Shared props passed to every scene component
+export interface SceneProps {
+  bands: AudioBands
+  bpm: number
+  beatPhase: number   // 0–1, position within current beat
+  beatImpulse: number // 0–1, sharp spike on each beat, decays ~100ms
+  energy: number      // 0–1, rolling 2s average presence
+  drop: boolean       // true for 500ms when energy suddenly surges
+  intensity: number   // from VisualConfig
+  palette: [string, string, string]
 }
