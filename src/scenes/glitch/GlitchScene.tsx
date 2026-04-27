@@ -2,20 +2,12 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ShaderMaterial } from "three";
-import type { AudioBands } from "@/types/audio";
+import type { SceneProps } from "@/types/audio";
 
 import glitchVert from "../../shaders/tunnel.vert.glsl";
 import glitchFrag from "../../shaders/glitch.frag.glsl";
 
-interface GlitchSceneProps {
-  bands: AudioBands;
-  bpm: number;
-  beatPhase: number;
-  intensity: number;
-  palette: [string, string, string];
-}
-
-export function GlitchScene({ bands, intensity, palette }: GlitchSceneProps) {
+export function GlitchScene({ bands, intensity, palette }: SceneProps) {
   const materialRef = useRef<ShaderMaterial>(null);
 
   const uniforms = useMemo(
