@@ -61,11 +61,11 @@ void main() {
   col += u_beatImpulse * u_color1 * 0.15;
   col  = clamp(col, 0.0, 2.5);
   // Slight rotation in UV space for kaleidoscopic echo smear
-  vec2 center  = vUv - 0.5;
-  float angle  = u_time * 0.002;
-  vec2 rotUv   = vec2(
-    center.x * cos(angle) - center.y * sin(angle),
-    center.x * sin(angle) + center.y * cos(angle)
+  vec2 center     = vUv - 0.5;
+  float rotAngle  = u_time * 0.002;
+  vec2 rotUv      = vec2(
+    center.x * cos(rotAngle) - center.y * sin(rotAngle),
+    center.x * sin(rotAngle) + center.y * cos(rotAngle)
   ) + 0.5;
   rotUv = clamp(rotUv, 0.0, 1.0);
   vec3 prev = texture2D(u_prevFrame, rotUv).rgb;

@@ -54,6 +54,7 @@ export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tens
     const kMat = kMatRef.current
     const dMat = displayMatRef.current
     if (!kMat || !dMat) return
+    if (!pp.read || !pp.write) return
 
     const u = kMat.uniforms
     u.u_time.value        = clock.getElapsedTime()

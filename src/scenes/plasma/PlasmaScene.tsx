@@ -59,6 +59,7 @@ export function PlasmaScene({ bands, beatImpulse, intensity, palette, tension, r
     const pMat = plasmaMatRef.current
     const dMat = displayMatRef.current
     if (!pMat || !dMat) return
+    if (!pp.read || !pp.write) return
 
     const u = pMat.uniforms
     u.u_time.value        = clock.getElapsedTime()

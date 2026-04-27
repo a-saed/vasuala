@@ -32,7 +32,7 @@ export function useAutoScene(
     if (nextScene !== config.scene || nextPalette !== config.palette) {
       onConfigChange({ ...config, scene: nextScene, palette: nextPalette })
     }
-  }, [drop, narrative.phase, config, onConfigChange])
+  }, [drop, narrative.phase, config.autopilot, config.scene, config.palette, onConfigChange])
 
   useEffect(() => {
     if (!config.autopilot) {

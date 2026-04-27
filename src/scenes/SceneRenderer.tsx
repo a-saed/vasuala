@@ -1,48 +1,70 @@
-import { useRef, useState, useEffect } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
-import { EffectComposer, Bloom, ChromaticAberration, Vignette, Noise } from '@react-three/postprocessing'
-import { BlendFunction } from 'postprocessing'
-import { Vector2 } from 'three'
-import type { SceneProps, VisualConfig } from '@/types/audio'
-import { TunnelScene }       from './tunnel/TunnelScene'
-import { ParticleScene }     from './particles/ParticleScene'
-import { GlitchScene }       from './glitch/GlitchScene'
-import { PlasmaScene }       from './plasma/PlasmaScene'
-import { WormholeScene }     from './wormhole/WormholeScene'
-import { KaleidoscopeScene } from './kaleidoscope/KaleidoscopeScene'
-import { TerrainScene }      from './terrain/TerrainScene'
-import { ParticleUniverse }  from './particles3d/ParticleUniverse'
-import { MorphingEntity }    from './entity/MorphingEntity'
+import { useRef, useState, useEffect } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
+import {
+  EffectComposer,
+  Bloom,
+  ChromaticAberration,
+  Vignette,
+  Noise,
+} from "@react-three/postprocessing";
+import { BlendFunction } from "postprocessing";
+import { Vector2 } from "three";
+import type { SceneProps, VisualConfig } from "@/types/audio";
+import { TunnelScene } from "./tunnel/TunnelScene";
+import { ParticleScene } from "./particles/ParticleScene";
+import { GlitchScene } from "./glitch/GlitchScene";
+import { PlasmaScene } from "./plasma/PlasmaScene";
+import { WormholeScene } from "./wormhole/WormholeScene";
+import { KaleidoscopeScene } from "./kaleidoscope/KaleidoscopeScene";
+import { TerrainScene } from "./terrain/TerrainScene";
+import { ParticleUniverse } from "./particles3d/ParticleUniverse";
+import { MorphingEntity } from "./entity/MorphingEntity";
 
 interface SceneRendererProps {
-  sceneProps: SceneProps
-  config: VisualConfig
+  sceneProps: SceneProps;
+  config: VisualConfig;
 }
 
 function ActiveScene(props: SceneProps & { sceneName: string }) {
-  const { sceneName, ...rest } = props
+  const { sceneName, ...rest } = props;
   switch (sceneName) {
-    case 'tunnel':       return <TunnelScene       {...rest} />
-    case 'particles':    return <ParticleScene     {...rest} />
-    case 'glitch':       return <GlitchScene       {...rest} />
-    case 'plasma':       return <PlasmaScene       {...rest} />
-    case 'wormhole':     return <WormholeScene     {...rest} />
-    case 'kaleidoscope': return <KaleidoscopeScene {...rest} />
-    case 'terrain':           return <TerrainScene      {...rest} />
-    case 'particle_universe': return <ParticleUniverse  {...rest} />
-    case 'morphing_entity':   return <MorphingEntity    {...rest} />
-    default:                  return <PlasmaScene       {...rest} />
+    case "tunnel":
+      return <TunnelScene {...rest} />;
+    case "particles":
+      return <ParticleScene {...rest} />;
+    case "glitch":
+      return <GlitchScene {...rest} />;
+    case "plasma":
+      return <PlasmaScene {...rest} />;
+    case "wormhole":
+      return <WormholeScene {...rest} />;
+    case "kaleidoscope":
+      return <KaleidoscopeScene {...rest} />;
+    case "terrain":
+      return <TerrainScene {...rest} />;
+    case "particle_universe":
+      return <ParticleUniverse {...rest} />;
+    case "morphing_entity":
+      return <MorphingEntity {...rest} />;
+    default:
+      return <PlasmaScene {...rest} />;
   }
 }
 
-function Effects({ sceneProps, config }: { sceneProps: SceneProps; config: VisualConfig }) {
-  const { beatImpulse, tension, release } = sceneProps
+function Effects({
+  sceneProps,
+  config,
+}: {
+  sceneProps: SceneProps;
+  config: VisualConfig;
+}) {
+  const { beatImpulse, tension, release } = sceneProps;
 
-  const bloomIntensity = config.bloom * 2.5
-    + release  * 1.8
-    + beatImpulse * 0.8
+  const bloomIntensity = config.bloom * 2.5 + release * 1.8 + beatImpulse * 0.8;
 
-  const aberrationOffset = beatImpulse * 0.007 + release * 0.003
+  const aberrationOffset = beatImpulse * 0.007 + release * 0.003;
+  const aberrationVec = useRef(new Vector2(0, 0));
+  aberrationVec.current.set(aberrationOffset, 0);
 
   return (
     <EffectComposer>
@@ -53,57 +75,57 @@ function Effects({ sceneProps, config }: { sceneProps: SceneProps; config: Visua
       />
       <ChromaticAberration
         blendFunction={BlendFunction.NORMAL}
-        offset={new Vector2(aberrationOffset, 0)}
+        offset={aberrationVec.current}
         radialModulation={false}
         modulationOffset={0}
       />
       <Noise premultiply opacity={0.035} />
       <Vignette eskil={false} offset={0.3} darkness={0.5 + tension * 0.25} />
     </EffectComposer>
-  )
+  );
 }
 
 function CameraReset({ scene }: { scene: string }) {
-  const { camera } = useThree()
+  const { camera } = useThree();
 
   useEffect(() => {
-    if (scene !== 'morphing_entity') {
-      camera.position.set(0, 0, 1)
-      camera.lookAt(0, 0, 0)
+    if (scene !== "morphing_entity") {
+      camera.position.set(0, 0, 1);
+      camera.lookAt(0, 0, 0);
     }
-  }, [scene, camera])
+  }, [scene, camera]);
 
-  return null
+  return null;
 }
 
-const FADE_MS = 250
+const FADE_MS = 250;
 
 export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
   // Fade-to-black overlay for scene transitions
-  const [displayScene, setDisplayScene] = useState(config.scene)
-  const [fading, setFading] = useState(false)
-  const pendingScene = useRef(config.scene)
+  const [displayScene, setDisplayScene] = useState(config.scene);
+  const [fading, setFading] = useState(false);
+  const pendingScene = useRef(config.scene);
 
   useEffect(() => {
-    if (config.scene === displayScene) return
-    pendingScene.current = config.scene
-    setFading(true)
+    if (config.scene === displayScene) return;
+    pendingScene.current = config.scene;
+    setFading(true);
     const t = setTimeout(() => {
-      setDisplayScene(pendingScene.current)
-      setFading(false)
-    }, FADE_MS)
-    return () => clearTimeout(t)
-  }, [config.scene])  // eslint-disable-line react-hooks/exhaustive-deps
+      setDisplayScene(pendingScene.current);
+      setFading(false);
+    }, FADE_MS);
+    return () => clearTimeout(t);
+  }, [config.scene]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="w-full h-full relative">
       <Canvas
         className="w-full h-full"
         camera={{ position: [0, 0, 1], fov: 75 }}
-        gl={{ antialias: false, powerPreference: 'high-performance' }}
+        gl={{ antialias: false, powerPreference: "high-performance" }}
       >
-        <color attach="background" args={['#000000']} />
-        <CameraReset scene={displayScene} />
+        <color attach="background" args={["#000000"]} />
+        <CameraReset scene={config.scene} />
         <ActiveScene {...sceneProps} sceneName={displayScene} />
         <Effects sceneProps={sceneProps} config={config} />
       </Canvas>
@@ -113,9 +135,9 @@ export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
         className="absolute inset-0 bg-black pointer-events-none"
         style={{
           opacity: fading ? 1 : 0,
-          transition: fading ? 'none' : `opacity ${FADE_MS}ms ease`,
+          transition: fading ? "none" : `opacity ${FADE_MS}ms ease`,
         }}
       />
     </div>
-  )
+  );
 }
