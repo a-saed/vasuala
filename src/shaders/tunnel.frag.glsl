@@ -1,3 +1,5 @@
+#include "./utils.glsl"
+
 varying vec2 vUv;
 
 uniform float u_time;
@@ -7,6 +9,8 @@ uniform float u_high;
 uniform float u_intensity;
 uniform float u_beatPhase;
 uniform float u_beatImpulse;
+uniform float u_tension;
+uniform float u_release;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
@@ -33,19 +37,24 @@ void main() {
   // Angular bands + depth bands merged
   float bands = fract(spin * 10.0 + tunnel * 4.0);
 
+  float warpAmt = u_tension * 0.4 + u_release * 0.3;
+  vec2 warpedP = domainWarp(p * 2.0 + u_time * 0.03, warpAmt);
+  float warpedBands = fract(fract(warpedP.x * 5.0 + tunnel * 2.0) + bands * 0.5);
+  float finalBands = mix(bands, warpedBands, 0.5 + u_tension * 0.4);
+
   // Colour
   vec3 col;
-  if (bands < 0.5) {
-    col = mix(u_color0, u_color1, bands * 2.0);
+  if (finalBands < 0.5) {
+    col = mix(u_color0, u_color1, finalBands * 2.0);
   } else {
-    col = mix(u_color1, u_color2, (bands - 0.5) * 2.0);
+    col = mix(u_color1, u_color2, (finalBands - 0.5) * 2.0);
   }
 
   // Depth-tinted extra warmth
   col = mix(col, u_color2, tunnel * 0.3 * u_intensity);
 
   // Bass pulse
-  col *= 1.0 + u_bass * u_intensity * 0.6;
+  col *= 1.0 + u_bass * u_intensity * 0.6 + u_release * 0.4;
 
   // Beat flash
   col += u_beatImpulse * u_color2 * 0.25;

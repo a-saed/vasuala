@@ -5,7 +5,7 @@ import type { SceneProps } from '@/types/audio'
 import tunnelVert from '@/shaders/tunnel.vert.glsl'
 import wormholeFrag from '@/shaders/wormhole.frag.glsl'
 
-export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palette }: SceneProps) {
+export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palette, tension, release }: SceneProps) {
   const matRef = useRef<THREE.ShaderMaterial>(null)
 
   const uniforms = useMemo(() => ({
@@ -16,6 +16,8 @@ export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palett
     u_intensity:   { value: 1 },
     u_beatImpulse: { value: 0 },
     u_beatPhase:   { value: 0 },
+    u_tension:     { value: 0 },
+    u_release:     { value: 0 },
     u_color0:      { value: new THREE.Color(palette[0]) },
     u_color1:      { value: new THREE.Color(palette[1]) },
     u_color2:      { value: new THREE.Color(palette[2]) },
@@ -32,6 +34,8 @@ export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palett
     u.u_intensity.value   = intensity
     u.u_beatImpulse.value = beatImpulse
     u.u_beatPhase.value   = beatPhase
+    u.u_tension.value     = tension
+    u.u_release.value     = release
     u.u_color0.value.set(palette[0])
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
