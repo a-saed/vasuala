@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
+import { useCameraChoreography } from "@/hooks/useCameraChoreography";
 import {
   EffectComposer,
   Bloom,
@@ -98,6 +99,15 @@ function CameraReset({ scene }: { scene: string }) {
   return null;
 }
 
+function CameraChoreography({ tension, release, activeScene }: {
+  tension: number
+  release: number
+  activeScene: string
+}) {
+  useCameraChoreography({ tension, release, activeScene })
+  return null
+}
+
 const FADE_MS = 250;
 
 export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
@@ -126,6 +136,11 @@ export function SceneRenderer({ sceneProps, config }: SceneRendererProps) {
       >
         <color attach="background" args={["#000000"]} />
         <CameraReset scene={config.scene} />
+        <CameraChoreography
+          tension={sceneProps.tension}
+          release={sceneProps.release}
+          activeScene={displayScene}
+        />
         <ActiveScene {...sceneProps} sceneName={displayScene} />
         <Effects sceneProps={sceneProps} config={config} />
       </Canvas>
