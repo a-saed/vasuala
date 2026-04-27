@@ -55,16 +55,6 @@ export default function App() {
         <SceneRenderer sceneProps={sceneProps} config={config} />
       </div>
 
-      {/* Wordmark */}
-      <div className="absolute top-4 left-4 z-40 pointer-events-none select-none">
-        <span
-          className="font-mono text-xs font-semibold tracking-[0.3em] uppercase"
-          style={{ color: 'rgba(255,255,255,0.2)' }}
-        >
-          VASUALA
-        </span>
-      </div>
-
       {/* Error */}
       {error && (
         <div className="absolute top-4 right-4 z-40 pointer-events-none">
@@ -84,11 +74,10 @@ export default function App() {
       )}
 
       <HUD
-        config={config}
-        onConfigChange={setConfig}
         isRunning={isRunning}
         bpm={bpm}
-        beatPhase={beatPhase}
+        phase={narrative.phase}
+        activeScene={config.scene}
         onMicStart={onMicStart}
         onFileUpload={onFileUpload}
         onStop={stop}
