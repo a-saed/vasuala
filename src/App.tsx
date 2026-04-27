@@ -19,10 +19,11 @@ export default function App() {
 
   const {
     bands, bpm, beatPhase, beatImpulse, energy, drop,
-    isRunning, error, start, stop,
+    narrative, isRunning, error, start, stop,
   } = useAudioEngine()
 
-  useAutoScene(drop, energy, config, setConfig)
+  // @ts-expect-error — updated in Task 5
+  useAutoScene(drop, energy, narrative, config, setConfig)
 
   const onMicStart   = useCallback(() => start('microphone'), [start])
   const onFileUpload = useCallback((file: File) => start('file', file), [start])
@@ -36,9 +37,9 @@ export default function App() {
     drop,
     intensity: config.intensity,
     palette:   getPaletteColors(config.palette),
-    tension: 0,
-    release: 0,
-    spectralBrightness: 0,
+    tension:   narrative.tension,
+    release:   narrative.release,
+    spectralBrightness: narrative.spectralBrightness,
   }
 
   return (
