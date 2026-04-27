@@ -50,12 +50,12 @@ export class AudioAnalyzer {
   }
 
   private _updateDrop(_presence: number, nowMs: number): void {
-    if (this.history.length < 120) return  // need at least 2s of data
+    if (this.history.length < 240) return  // need full 4s window for reliable comparison
 
     if (nowMs > this.dropCooldownUntil) {
-      // Recent 0.5s average vs older 1s–4s average
       const recent = this.history.slice(-30).reduce((a, b) => a + b, 0) / 30
-      const older = this.history.slice(-240, -30).reduce((a, b) => a + b, 0) / 210
+      const olderSlice = this.history.slice(-240, -30)
+      const older = olderSlice.reduce((a, b) => a + b, 0) / olderSlice.length
 
       if (older > 0.04 && recent > older * DROP_THRESHOLD) {
         this.dropExpiresAt = nowMs + 500
