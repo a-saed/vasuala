@@ -20,6 +20,8 @@ export type SceneName =
   | 'wormhole'
   | 'kaleidoscope'
   | 'terrain'
+  | 'particle_universe'
+  | 'morphing_entity'
 
 export type PaletteName =
   | 'acid'
@@ -51,4 +53,7 @@ export interface SceneProps {
   drop: boolean       // true for 500ms when energy suddenly surges
   intensity: number   // from VisualConfig
   palette: [string, string, string]
+  tension: number           // 0–1
+  release: number           // 0–1
+  spectralBrightness: number // 0–1
 }

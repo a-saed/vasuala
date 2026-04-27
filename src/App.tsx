@@ -36,6 +36,9 @@ export default function App() {
     drop,
     intensity: config.intensity,
     palette:   getPaletteColors(config.palette),
+    tension: 0,
+    release: 0,
+    spectralBrightness: 0,
   }
 
   return (
