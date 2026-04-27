@@ -9,9 +9,9 @@ import type { VisualConfig } from '@/types/audio'
 const DEFAULT_CONFIG: VisualConfig = {
   scene:     'plasma',
   palette:   'void',
-  intensity: 0.75,
+  intensity: 0.85,
   bloom:     0.65,
-  autopilot: false,
+  autopilot: true,
 }
 
 export default function App() {
@@ -24,8 +24,15 @@ export default function App() {
 
   useAutoScene(drop, energy, narrative, config, setConfig)
 
-  const onMicStart   = useCallback(() => start('microphone'), [start])
-  const onFileUpload = useCallback((file: File) => start('file', file), [start])
+  const onMicStart = useCallback(() => {
+    setConfig(c => ({ ...c, autopilot: true }))
+    start('microphone')
+  }, [start])
+
+  const onFileUpload = useCallback((file: File) => {
+    setConfig(c => ({ ...c, autopilot: true }))
+    start('file', file)
+  }, [start])
 
   const sceneProps = {
     bands,
@@ -39,6 +46,7 @@ export default function App() {
     tension:   narrative.tension,
     release:   narrative.release,
     spectralBrightness: narrative.spectralBrightness,
+    phase:     narrative.phase,
   }
 
   return (

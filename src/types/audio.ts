@@ -1,3 +1,5 @@
+import type { AudioPhase } from '@/types/narrative'
+
 export interface AudioBands {
   bass: number      // 0.0–1.0
   mid: number       // 0.0–1.0
@@ -56,4 +58,5 @@ export interface SceneProps {
   tension: number           // 0–1
   release: number           // 0–1
   spectralBrightness: number // 0–1
+  phase: AudioPhase
 }
