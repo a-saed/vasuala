@@ -16,7 +16,7 @@ const DEFAULT_CONFIG: VisualConfig = {
 export default function App() {
   const [config, setConfig] = useState<VisualConfig>(DEFAULT_CONFIG);
 
-  const { bands, bpm, beatPhase, beatImpulse, isRunning, error, start, stop } =
+  const { bands, bpm, beatPhase, beatImpulse, energy, drop, isRunning, error, start, stop } =
     useAudioEngine();
 
   const palette = getPaletteColors(config.palette);
@@ -90,6 +90,8 @@ export default function App() {
         isRunning={isRunning}
         bpm={bpm}
         beatPhase={beatPhase}
+        energy={energy}
+        drop={drop}
         onMicStart={onMicStart}
         onFileUpload={onFileUpload}
         onStop={onStop}
