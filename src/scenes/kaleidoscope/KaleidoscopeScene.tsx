@@ -1,12 +1,19 @@
-import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
-import type { SceneProps } from '@/types/audio'
-import tunnelVert from '@/shaders/tunnel.vert.glsl'
-import kaleidoscopeFrag from '@/shaders/kaleidoscope.frag.glsl'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useFrame }                              from '@react-three/fiber'
+import * as THREE                               from 'three'
+import type { SceneProps }                      from '@/types/audio'
+import { usePingPong }                          from '@/hooks/usePingPong'
+import tunnelVert                               from '@/shaders/tunnel.vert.glsl'
+import kaleidoscopeFrag                         from '@/shaders/kaleidoscope.frag.glsl'
 
 export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tension, release }: SceneProps) {
-  const matRef = useRef<THREE.ShaderMaterial>(null)
+  const pp = usePingPong()
+
+  const [offscreenScene]  = useState(() => new THREE.Scene())
+  const [offscreenCamera] = useState(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1))
+
+  const kMatRef       = useRef<THREE.ShaderMaterial | null>(null)
+  const displayMatRef = useRef<THREE.MeshBasicMaterial | null>(null)
 
   const uniforms = useMemo(() => ({
     u_time:        { value: 0 },
@@ -20,12 +27,35 @@ export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tens
     u_color0:      { value: new THREE.Color(palette[0]) },
     u_color1:      { value: new THREE.Color(palette[1]) },
     u_color2:      { value: new THREE.Color(palette[2]) },
+    u_prevFrame:   { value: null as THREE.Texture | null },
+    u_feedback:    { value: 0.86 },
   }), [])  // eslint-disable-line react-hooks/exhaustive-deps
 
-  useFrame(({ clock }) => {
-    const mat = matRef.current
-    if (!mat) return
-    const u = mat.uniforms
+  useEffect(() => {
+    const mat = new THREE.ShaderMaterial({
+      vertexShader:   tunnelVert,
+      fragmentShader: kaleidoscopeFrag,
+      uniforms,
+      depthWrite: false,
+      depthTest:  false,
+    })
+    const geo  = new THREE.PlaneGeometry(2, 2)
+    const mesh = new THREE.Mesh(geo, mat)
+    offscreenScene.add(mesh)
+    kMatRef.current = mat
+    return () => {
+      offscreenScene.remove(mesh)
+      mat.dispose()
+      geo.dispose()
+    }
+  }, [offscreenScene, uniforms])
+
+  useFrame(({ gl, clock }) => {
+    const kMat = kMatRef.current
+    const dMat = displayMatRef.current
+    if (!kMat || !dMat) return
+
+    const u = kMat.uniforms
     u.u_time.value        = clock.getElapsedTime()
     u.u_bass.value        = bands.bass
     u.u_mid.value         = bands.mid
@@ -37,19 +67,22 @@ export function KaleidoscopeScene({ bands, beatImpulse, intensity, palette, tens
     u.u_color0.value.set(palette[0])
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
-  })
+    u.u_prevFrame.value   = pp.read.texture
+
+    gl.setRenderTarget(pp.write)
+    gl.clear()
+    gl.render(offscreenScene, offscreenCamera)
+    gl.setRenderTarget(null)
+
+    dMat.map         = pp.write.texture
+    dMat.needsUpdate = true
+    pp.swap()
+  }, 1)
 
   return (
     <mesh scale={[2, 2, 1]}>
       <planeGeometry args={[2, 2]} />
-      <shaderMaterial
-        ref={matRef}
-        vertexShader={tunnelVert}
-        fragmentShader={kaleidoscopeFrag}
-        uniforms={uniforms}
-        depthWrite={false}
-        depthTest={false}
-      />
+      <meshBasicMaterial ref={displayMatRef} depthWrite={false} depthTest={false} />
     </mesh>
   )
 }

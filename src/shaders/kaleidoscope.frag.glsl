@@ -10,6 +10,8 @@ uniform float u_intensity;
 uniform float u_beatImpulse;
 uniform float u_tension;
 uniform float u_release;
+uniform sampler2D u_prevFrame;
+uniform float     u_feedback;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
@@ -58,5 +60,18 @@ void main() {
   col *= 0.7 + u_bass * u_intensity * 0.7;
   col += u_beatImpulse * u_color1 * 0.15;
   col  = clamp(col, 0.0, 2.5);
+  // Slight rotation in UV space for kaleidoscopic echo smear
+  vec2 center  = vUv - 0.5;
+  float angle  = u_time * 0.002;
+  vec2 rotUv   = vec2(
+    center.x * cos(angle) - center.y * sin(angle),
+    center.x * sin(angle) + center.y * cos(angle)
+  ) + 0.5;
+  rotUv = clamp(rotUv, 0.0, 1.0);
+  vec3 prev = texture2D(u_prevFrame, rotUv).rgb;
+
+  float fbAmt = u_feedback * (1.0 - u_beatImpulse * 0.5) * (1.0 - u_release * 0.3);
+  col = mix(col, prev, clamp(fbAmt, 0.0, 0.90));
+
   gl_FragColor = vec4(col, 1.0);
 }
