@@ -24,7 +24,7 @@ export class NarrativeDirector {
   private _palette: PaletteName = 'void'
   private sceneSinceMs          = 0
   private recentScenes:          SceneName[] = []
-  private rng                   = 0.37  // deterministic seed
+  private rngState               = 1013904223  // 32-bit unsigned integer seed
 
   get scene():   SceneName   { return this._scene }
   get palette(): PaletteName { return this._palette }
@@ -54,6 +54,7 @@ export class NarrativeDirector {
     this._palette      = 'void'
     this.sceneSinceMs  = 0
     this.recentScenes  = []
+    this.rngState      = 1013904223
   }
 
   private _switchScene(scene: SceneName, nowMs: number): void {
@@ -64,9 +65,7 @@ export class NarrativeDirector {
   }
 
   private _switchPalette(options: PaletteName[]): void {
-    // Deterministic rotation through options to avoid random re-renders
-    this.rng           = (this.rng * 1664525 + 1013904223) % 1
-    const idx          = Math.floor(Math.abs(this.rng) * options.length) % options.length
-    this._palette      = options[idx]
+    this.rngState = (Math.imul(this.rngState, 1664525) + 1013904223) >>> 0
+    this._palette = options[this.rngState % options.length]
   }
 }

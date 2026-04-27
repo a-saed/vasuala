@@ -32,7 +32,6 @@ describe('NarrativeDirector', () => {
     // Force two specific scenes into history
     director.update('drop', true, 0)  // → particle_universe
     director.update('peak', false, 26000)
-    const first = director.scene
     director.update('peak', false, 52000)
     const second = director.scene
     // Should not repeat immediately
