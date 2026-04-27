@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { EffectComposer, Bloom, ChromaticAberration, Vignette } from '@react-three/postprocessing'
+import { EffectComposer, Bloom, ChromaticAberration, Vignette, Noise } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import { Vector2 } from 'three'
 import type { SceneProps, VisualConfig } from '@/types/audio'
@@ -32,24 +32,29 @@ function ActiveScene(props: SceneProps & { sceneName: string }) {
 }
 
 function Effects({ sceneProps, config }: { sceneProps: SceneProps; config: VisualConfig }) {
-  const aberration = sceneProps.bands.bass > 0.3
-    ? sceneProps.bands.bass * config.intensity * 0.004 + sceneProps.beatImpulse * 0.006
-    : 0
+  const { beatImpulse, tension, release } = sceneProps
+
+  const bloomIntensity = config.bloom * 2.5
+    + release  * 1.8
+    + beatImpulse * 0.8
+
+  const aberrationOffset = beatImpulse * 0.007 + release * 0.003
 
   return (
     <EffectComposer>
       <Bloom
-        intensity={config.bloom * 3}
-        luminanceThreshold={0.15}
+        intensity={bloomIntensity}
+        luminanceThreshold={0.45}
         luminanceSmoothing={0.85}
       />
       <ChromaticAberration
         blendFunction={BlendFunction.NORMAL}
-        offset={new Vector2(aberration, 0)}
+        offset={new Vector2(aberrationOffset, 0)}
         radialModulation={false}
         modulationOffset={0}
       />
-      <Vignette eskil={false} offset={0.3} darkness={0.8} />
+      <Noise premultiply opacity={0.035} />
+      <Vignette eskil={false} offset={0.3} darkness={0.5 + tension * 0.25} />
     </EffectComposer>
   )
 }
