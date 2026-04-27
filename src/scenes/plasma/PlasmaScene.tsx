@@ -33,6 +33,7 @@ export function PlasmaScene({ bands, beatImpulse, intensity, palette, tension, r
     u_color2:      { value: new THREE.Color(palette[2]) },
     u_prevFrame:   { value: null as THREE.Texture | null },
     u_feedback:    { value: 0.88 },
+    u_drift_mid:   { value: 0 },
   }), [])  // eslint-disable-line react-hooks/exhaustive-deps
 
   // Populate offscreen scene once
@@ -74,6 +75,10 @@ export function PlasmaScene({ bands, beatImpulse, intensity, palette, tension, r
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
     u.u_prevFrame.value   = pp.read.texture
+
+    const t = clock.getElapsedTime()
+    const driftSpeed = 0.6 + tension * 0.9
+    u.u_drift_mid.value = Math.sin(t * driftSpeed * Math.PI * 2 / 25) * 0.5 + 0.5
 
     // Render plasma → write FBO
     gl.setRenderTarget(pp.write)

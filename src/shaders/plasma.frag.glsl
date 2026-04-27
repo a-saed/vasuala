@@ -2,6 +2,7 @@
 
 uniform sampler2D u_prevFrame;
 uniform float     u_feedback;
+uniform float u_drift_mid;
 
 varying vec2 vUv;
 
@@ -21,7 +22,7 @@ void main() {
   vec2 p = vUv * 2.0 - 1.0;
 
   // Domain warp increases with tension (buildup = more complex patterns)
-  float warpStrength = 0.6 + u_tension * 1.2 + u_release * 0.8;
+  float warpStrength = 0.3 + u_drift_mid * 0.9 + u_tension * 0.9 + u_release * 0.6;
   vec2 wp = domainWarp(p * 1.5 + u_time * 0.05, warpStrength);
 
   float speed = u_time * (0.35 + u_mid * 1.8);
