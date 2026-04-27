@@ -78,8 +78,6 @@ export default function App() {
         isRunning={isRunning}
         bpm={bpm}
         beatPhase={beatPhase}
-        energy={energy}
-        drop={drop}
         onMicStart={onMicStart}
         onFileUpload={onFileUpload}
         onStop={stop}

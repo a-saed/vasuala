@@ -11,8 +11,6 @@ interface HUDProps {
   isRunning: boolean
   bpm: number
   beatPhase: number
-  energy: number
-  drop: boolean
   onMicStart: () => void
   onFileUpload: (file: File) => void
   onStop: () => void
@@ -34,8 +32,6 @@ function Divider() {
 
 export function HUD({
   config, onConfigChange, isRunning, bpm, beatPhase,
-  // energy and drop are surfaced for parent hooks (e.g. useAutoScene); unused internally
-  energy: _energy, drop: _drop,
   onMicStart, onFileUpload, onStop,
 }: HUDProps) {
   const [visible, setVisible]   = useState(true)

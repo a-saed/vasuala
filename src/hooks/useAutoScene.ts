@@ -40,5 +40,5 @@ export function useAutoScene(
     }
 
     onConfigChange({ ...config, scene: nextScene, palette: nextPalette })
-  }, [drop, config, onConfigChange])  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [drop, config, onConfigChange])
 }
