@@ -22,6 +22,11 @@ const PALETTE_ACCENT: Record<PaletteName, string> = {
   neon: "#ff00ff",
   infrared: "#ff4500",
   mono: "#888888",
+  sunset: "#ff6b35",
+  ocean: "#0077b6",
+  techno: "#00f5d4",
+  fire: "#ff4800",
+  ultraviolet: "#7b2fff",
 };
 
 const SCENES: { key: SceneName; label: string }[] = [

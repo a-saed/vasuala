@@ -10,11 +10,16 @@ import type { AudioBands, VisualConfig } from "@/types/audio";
 import { TunnelScene } from "./tunnel/TunnelScene";
 import { ParticleScene } from "./particles/ParticleScene";
 import { GlitchScene } from "./glitch/GlitchScene";
+import { PlasmaScene } from "./plasma/PlasmaScene";
+import { WormholeScene } from "./wormhole/WormholeScene";
+import { KaleidoscopeScene } from "./kaleidoscope/KaleidoscopeScene";
+import { TerrainScene } from "./terrain/TerrainScene";
 
 interface SceneRendererProps {
   bands: AudioBands;
   bpm: number;
   beatPhase: number;
+  beatImpulse: number;
   config: VisualConfig;
   palette: [string, string, string];
 }
@@ -23,6 +28,7 @@ function ActiveScene({
   bands,
   bpm,
   beatPhase,
+  beatImpulse,
   config,
   palette,
 }: SceneRendererProps) {
@@ -30,6 +36,9 @@ function ActiveScene({
     bands,
     bpm,
     beatPhase,
+    beatImpulse,
+    energy: 0,
+    drop: false,
     intensity: config.intensity,
     palette,
   };
@@ -41,6 +50,14 @@ function ActiveScene({
       return <ParticleScene {...sharedProps} />;
     case "glitch":
       return <GlitchScene {...sharedProps} />;
+    case "plasma":
+      return <PlasmaScene {...sharedProps} />;
+    case "wormhole":
+      return <WormholeScene {...sharedProps} />;
+    case "kaleidoscope":
+      return <KaleidoscopeScene {...sharedProps} />;
+    case "terrain":
+      return <TerrainScene {...sharedProps} />;
     default:
       return <TunnelScene {...sharedProps} />;
   }
@@ -82,6 +99,7 @@ export function SceneRenderer({
   bands,
   bpm,
   beatPhase,
+  beatImpulse,
   config,
   palette,
 }: SceneRendererProps) {
@@ -97,6 +115,7 @@ export function SceneRenderer({
         bands={bands}
         bpm={bpm}
         beatPhase={beatPhase}
+        beatImpulse={beatImpulse}
         config={config}
         palette={palette}
       />

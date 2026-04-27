@@ -10,13 +10,13 @@ const DEFAULT_CONFIG: VisualConfig = {
   palette: "void",
   intensity: 0.7,
   bloom: 0.6,
-  strobe: false,
+  autopilot: false,
 };
 
 export default function App() {
   const [config, setConfig] = useState<VisualConfig>(DEFAULT_CONFIG);
 
-  const { bands, bpm, beatPhase, isRunning, error, start, stop } =
+  const { bands, bpm, beatPhase, beatImpulse, isRunning, error, start, stop } =
     useAudioEngine();
 
   const palette = getPaletteColors(config.palette);
@@ -48,6 +48,7 @@ export default function App() {
           bands={bands}
           bpm={bpm}
           beatPhase={beatPhase}
+          beatImpulse={beatImpulse}
           config={config}
           palette={palette}
         />
