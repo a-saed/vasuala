@@ -11,6 +11,7 @@ uniform float u_beatImpulse;
 uniform float u_beatPhase;
 uniform float u_tension;
 uniform float u_release;
+uniform float u_drift_fast;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
@@ -28,7 +29,7 @@ void main() {
   float z = 0.28 / (dist * bassWarp + 0.001);
 
   // Rotation driven by mid
-  float rotation = u_time * (0.15 + u_mid * u_intensity * 0.4);
+  float rotation = u_time * (0.04 + u_drift_fast * 0.25 + u_mid * u_intensity * 0.3);
 
   // Speed driven by bass — faster on drops
   float speed = u_time * (0.7 + u_bass * u_intensity * 2.5);

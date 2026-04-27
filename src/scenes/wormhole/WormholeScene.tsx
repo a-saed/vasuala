@@ -21,6 +21,7 @@ export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palett
     u_color0:      { value: new THREE.Color(palette[0]) },
     u_color1:      { value: new THREE.Color(palette[1]) },
     u_color2:      { value: new THREE.Color(palette[2]) },
+    u_drift_fast:  { value: 0 },
   }), [])  // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame(({ clock }) => {
@@ -39,6 +40,10 @@ export function WormholeScene({ bands, beatPhase, beatImpulse, intensity, palett
     u.u_color0.value.set(palette[0])
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
+
+    const t = clock.getElapsedTime()
+    const driftSpeed = 0.6 + tension * 0.9
+    u.u_drift_fast.value = Math.sin(t * driftSpeed * Math.PI * 2 / 12) * 0.5 + 0.5
   })
 
   return (

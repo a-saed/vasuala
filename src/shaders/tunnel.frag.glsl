@@ -11,6 +11,7 @@ uniform float u_beatPhase;
 uniform float u_beatImpulse;
 uniform float u_tension;
 uniform float u_release;
+uniform float u_drift_slow;
 uniform vec3 u_color0;
 uniform vec3 u_color1;
 uniform vec3 u_color2;
@@ -35,7 +36,7 @@ void main() {
              + u_beatPhase * 0.05;
 
   // Angular bands + depth bands merged
-  float bands = fract(spin * 10.0 + tunnel * 4.0);
+  float bands = fract(spin * (7.0 + u_drift_slow * 6.0) + tunnel * 4.0);
 
   float warpAmt = u_tension * 0.4 + u_release * 0.3;
   vec2 warpedP = domainWarp(p * 2.0 + u_time * 0.03, warpAmt);
