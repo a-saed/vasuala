@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { useFrame }                    from '@react-three/fiber'
-import * as THREE                      from 'three'
-import type { Points }                 from 'three'
-import type { SceneProps }             from '@/types/audio'
-import galaxyVert                      from '@/shaders/galaxy.vert.glsl'
-import galaxyFrag                      from '@/shaders/galaxy.frag.glsl'
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame }                   from '@react-three/fiber'
+import * as THREE                     from 'three'
+import type { Points }                from 'three'
+import type { SceneProps }            from '@/types/audio'
+import galaxyVert                     from '@/shaders/galaxy.vert.glsl'
+import galaxyFrag                     from '@/shaders/galaxy.frag.glsl'
 
 const COUNT = 150_000
 
@@ -31,20 +31,18 @@ function buildGalaxyGeometry(): THREE.BufferGeometry {
       aRadius[i]     = r
       aAngle[i]      = armAngle
       aHeight[i]     = (Math.random() - 0.5) * 0.06 * r
-      aSpeed[i]      = 0.28 / Math.sqrt(r + 0.08)  // differential rotation
+      aSpeed[i]      = 0.28 / Math.sqrt(r + 0.08)
       aBrightness[i] = 0.18 + Math.random() * 0.45
     }
   }
 
   const geo = new THREE.BufferGeometry()
-  // Dummy position attribute (position computed from angle/radius in vertex shader)
-  geo.setAttribute('position',   new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3))
-  geo.setAttribute('aAngle',     new THREE.BufferAttribute(aAngle,      1))
-  geo.setAttribute('aRadius',    new THREE.BufferAttribute(aRadius,     1))
-  geo.setAttribute('aHeight',    new THREE.BufferAttribute(aHeight,     1))
-  geo.setAttribute('aSpeed',     new THREE.BufferAttribute(aSpeed,      1))
-  geo.setAttribute('aBrightness',new THREE.BufferAttribute(aBrightness, 1))
-  // Set bounding sphere manually (vertex shader computes real positions, not the dummy zeros)
+  geo.setAttribute('position',    new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3))
+  geo.setAttribute('aAngle',      new THREE.BufferAttribute(aAngle,      1))
+  geo.setAttribute('aRadius',     new THREE.BufferAttribute(aRadius,     1))
+  geo.setAttribute('aHeight',     new THREE.BufferAttribute(aHeight,     1))
+  geo.setAttribute('aSpeed',      new THREE.BufferAttribute(aSpeed,      1))
+  geo.setAttribute('aBrightness', new THREE.BufferAttribute(aBrightness, 1))
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 3.5)
   return geo
 }
@@ -52,15 +50,9 @@ function buildGalaxyGeometry(): THREE.BufferGeometry {
 export function GalaxyScene({ bands, beatImpulse, intensity, palette, tension }: SceneProps) {
   const meshRef = useRef<Points>(null!)
   const matRef  = useRef<THREE.ShaderMaterial>(null!)
-  const [geometry, setGeometry] = useState<THREE.BufferGeometry | null>(null)
 
-  useEffect(() => {
-    const id = setTimeout(() => setGeometry(buildGalaxyGeometry()), 0)
-    return () => {
-      clearTimeout(id)
-      geometry?.dispose()
-    }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const geometry = useMemo(() => buildGalaxyGeometry(), [])
+  useEffect(() => () => geometry.dispose(), [geometry])
 
   const uniforms = useRef({
     u_time:        { value: 0 },
@@ -68,7 +60,6 @@ export function GalaxyScene({ bands, beatImpulse, intensity, palette, tension }:
     u_bass:        { value: 0 },
     u_intensity:   { value: 1 },
     u_beatImpulse: { value: 0 },
-    u_color0:      { value: new THREE.Color(palette[0]) },
     u_color1:      { value: new THREE.Color(palette[1]) },
     u_color2:      { value: new THREE.Color(palette[2]) },
   }).current
@@ -83,18 +74,13 @@ export function GalaxyScene({ bands, beatImpulse, intensity, palette, tension }:
     u.u_bass.value        = bands.bass
     u.u_intensity.value   = intensity
     u.u_beatImpulse.value = beatImpulse
-    u.u_color0.value.set(palette[0])
     u.u_color1.value.set(palette[1])
     u.u_color2.value.set(palette[2])
-    // Slow camera drift to show the galaxy from different angles
     mesh.rotation.y += 0.0002
-    mesh.rotation.x = 0.35  // tilted to see the disk
   })
 
-  if (!geometry) return null
-
   return (
-    <points ref={meshRef} frustumCulled={false}>
+    <points ref={meshRef} frustumCulled={false} rotation={[0.35, 0, 0]}>
       <primitive object={geometry} attach="geometry" />
       <shaderMaterial
         ref={matRef}
@@ -103,6 +89,7 @@ export function GalaxyScene({ bands, beatImpulse, intensity, palette, tension }:
         uniforms={uniforms}
         transparent
         depthWrite={false}
+        depthTest={false}
         blending={THREE.AdditiveBlending}
       />
     </points>
