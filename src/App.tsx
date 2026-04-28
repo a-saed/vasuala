@@ -9,7 +9,7 @@ import type { CompositionConfig } from '@/types/composition'
 const DEFAULT_COMPOSITION: CompositionConfig = {
   back:    { scene: 'particle_universe', targetOpacity: 0.25, transitionMs: 1000 },
   mid:     { scene: 'wormhole',          targetOpacity: 0.18, transitionMs: 1000 },
-  palette: 'void',
+  palette: 'midnight',
 }
 
 export default function App() {

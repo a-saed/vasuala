@@ -42,6 +42,6 @@ describe('NarrativeDirector', () => {
     director.update('drop', true, 0)
     director.reset()
     expect(director.scene).toBe('plasma')
-    expect(director.palette).toBe('void')
+    expect(director.palette).toBe('midnight')
   })
 })

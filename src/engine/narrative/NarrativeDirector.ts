@@ -10,18 +10,18 @@ const PHASE_SCENE_AFFINITY: Record<AudioPhase, SceneName[]> = {
 }
 
 const PHASE_PALETTE_AFFINITY: Record<AudioPhase, PaletteName[]> = {
-  sparse:   ['void', 'mono', 'ocean'],
-  building: ['ultraviolet', 'techno', 'void'],
-  peak:     ['neon', 'acid', 'fire'],
-  drop:     ['neon', 'fire', 'infrared'],
-  falling:  ['sunset', 'infrared', 'ultraviolet'],
+  sparse:   ['midnight', 'ash', 'ice'],
+  building: ['midnight', 'amber', 'crimson'],
+  peak:     ['neon', 'acid', 'solar'],
+  drop:     ['neon', 'solar', 'prism'],
+  falling:  ['amber', 'crimson', 'plasma'],
 }
 
 const MIN_SCENE_DURATION_MS = 25000
 
 export class NarrativeDirector {
   private _scene:   SceneName   = 'plasma'
-  private _palette: PaletteName = 'void'
+  private _palette: PaletteName = 'midnight'
   private sceneSinceMs          = 0
   private recentScenes:          SceneName[] = []
   private rngState               = 1013904223  // 32-bit unsigned integer seed
@@ -51,7 +51,7 @@ export class NarrativeDirector {
 
   reset(): void {
     this._scene        = 'plasma'
-    this._palette      = 'void'
+    this._palette      = 'midnight'
     this.sceneSinceMs  = 0
     this.recentScenes  = []
     this.rngState      = 1013904223
