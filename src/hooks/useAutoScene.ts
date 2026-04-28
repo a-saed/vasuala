@@ -1,43 +1,31 @@
 import { useRef, useEffect } from 'react'
-import type { VisualConfig } from '@/types/audio'
 import type { NarrativeState } from '@/types/narrative'
-import { NarrativeDirector } from '@/engine/narrative/NarrativeDirector'
+import type { CompositionConfig } from '@/types/composition'
+import { Conductor } from '@/engine/narrative/Conductor'
 
 export function useAutoScene(
-  drop: boolean,
-  _energy: number,
   narrative: NarrativeState,
-  config: VisualConfig,
-  onConfigChange: (c: VisualConfig) => void,
+  onCompositionChange: (c: CompositionConfig) => void,
 ) {
-  const directorRef  = useRef<NarrativeDirector | null>(null)
-  const startMsRef   = useRef<number>(0)
+  const conductorRef = useRef<Conductor | null>(null)
+  const startMsRef   = useRef(Date.now())
 
-  if (directorRef.current === null) {
-    directorRef.current = new NarrativeDirector()
-    startMsRef.current  = Date.now()
+  if (conductorRef.current === null) {
+    conductorRef.current = new Conductor()
+    startMsRef.current   = Date.now()
   }
 
   useEffect(() => {
-    if (!config.autopilot) return
-
-    const director = directorRef.current!
-    const nowMs    = Date.now() - startMsRef.current
-
-    director.update(narrative.phase, drop, nowMs)
-
-    const nextScene   = director.scene
-    const nextPalette = director.palette
-
-    if (nextScene !== config.scene || nextPalette !== config.palette) {
-      onConfigChange({ ...config, scene: nextScene, palette: nextPalette })
-    }
-  }, [drop, narrative.phase, config.autopilot, config.scene, config.palette, onConfigChange])
+    const conductor = conductorRef.current!
+    const nowMs     = Date.now() - startMsRef.current
+    conductor.update(narrative.phase, nowMs)
+    onCompositionChange(conductor.state)
+  }, [narrative.phase, onCompositionChange])
 
   useEffect(() => {
-    if (!config.autopilot) {
-      directorRef.current?.reset()
+    if (narrative.phase === 'sparse') {
+      conductorRef.current?.reset()
       startMsRef.current = Date.now()
     }
-  }, [config.autopilot])
+  }, [narrative.phase])
 }

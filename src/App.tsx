@@ -1,61 +1,56 @@
-import { useState, useCallback } from 'react'
-import { useAudioEngine } from '@/hooks/useAudioEngine'
-import { useAutoScene }   from '@/hooks/useAutoScene'
-import { SceneRenderer }  from '@/scenes/SceneRenderer'
-import { HUD }            from '@/components/hud/HUD'
+import { useState, useCallback, useMemo } from 'react'
+import { useAudioEngine }  from '@/hooks/useAudioEngine'
+import { useAutoScene }    from '@/hooks/useAutoScene'
+import { SceneRenderer }   from '@/scenes/SceneRenderer'
+import { HUD }             from '@/components/hud/HUD'
 import { getPaletteColors } from '@/lib/palettes'
-import type { VisualConfig } from '@/types/audio'
+import type { CompositionConfig } from '@/types/composition'
 
-const DEFAULT_CONFIG: VisualConfig = {
-  scene:     'plasma',
-  palette:   'void',
-  intensity: 0.85,
-  bloom:     0.65,
-  autopilot: true,
+const DEFAULT_COMPOSITION: CompositionConfig = {
+  back:    { scene: 'particle_universe', targetOpacity: 0.25, transitionMs: 1000 },
+  mid:     { scene: 'wormhole',          targetOpacity: 0.18, transitionMs: 1000 },
+  palette: 'void',
 }
 
 export default function App() {
-  const [config, setConfig] = useState<VisualConfig>(DEFAULT_CONFIG)
+  const [composition, setComposition] = useState<CompositionConfig>(DEFAULT_COMPOSITION)
 
   const {
     bands, bpm, beatPhase, beatImpulse, energy, drop,
     narrative, isRunning, error, start, stop,
   } = useAudioEngine()
 
-  useAutoScene(drop, energy, narrative, config, setConfig)
+  const onCompositionChange = useCallback(setComposition, [])
+  useAutoScene(narrative, onCompositionChange)
 
-  const onMicStart = useCallback(() => {
-    setConfig(c => ({ ...c, autopilot: true }))
-    start('microphone')
-  }, [start])
+  const onMicStart   = useCallback(() => start('microphone'), [start])
+  const onFileUpload = useCallback((file: File) => start('file', file), [start])
 
-  const onFileUpload = useCallback((file: File) => {
-    setConfig(c => ({ ...c, autopilot: true }))
-    start('file', file)
-  }, [start])
-
-  const sceneProps = {
+  const sceneProps = useMemo(() => ({
     bands,
     bpm,
     beatPhase,
     beatImpulse,
     energy,
     drop,
-    intensity: config.intensity,
-    palette:   getPaletteColors(config.palette),
-    tension:   narrative.tension,
-    release:   narrative.release,
+    intensity:          0.85,
+    palette:            getPaletteColors(composition.palette),
+    tension:            narrative.tension,
+    release:            narrative.release,
     spectralBrightness: narrative.spectralBrightness,
-    phase:     narrative.phase,
-  }
+    phase:              narrative.phase,
+  }), [bands, bpm, beatPhase, beatImpulse, energy, drop, composition.palette,
+       narrative.tension, narrative.release, narrative.spectralBrightness, narrative.phase])
 
   return (
     <div className="fixed inset-0 bg-black overflow-hidden">
       <div className="absolute inset-0">
-        <SceneRenderer sceneProps={sceneProps} config={config} />
+        <SceneRenderer
+          sceneProps={sceneProps}
+          composition={composition}
+        />
       </div>
 
-      {/* Error */}
       {error && (
         <div className="absolute top-4 right-4 z-40 pointer-events-none">
           <div
@@ -77,7 +72,7 @@ export default function App() {
         isRunning={isRunning}
         bpm={bpm}
         phase={narrative.phase}
-        activeScene={config.scene}
+        activeScene={composition.back.scene}
         onMicStart={onMicStart}
         onFileUpload={onFileUpload}
         onStop={stop}
