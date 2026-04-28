@@ -30,12 +30,19 @@ import { WormholeScene }          from './wormhole/WormholeScene'
 
 import { ApproachingEntityScene } from './approaching_entity/ApproachingEntityScene'
 import { BlackHoleScene }         from './black_hole/BlackHoleScene'
+import { CellFormsScene }         from './cell_forms/CellFormsScene'
 import { CityGridScene }          from './city_grid/CityGridScene'
 import { CosmosFigureScene }      from './cosmos_figure/CosmosFigureScene'
+import { DnaHelixScene }          from './dna_helix/DnaHelixScene'
+import { EnergyFieldScene }       from './energy_field/EnergyFieldScene'
 import { GalaxyScene }            from './galaxy/GalaxyScene'
+import { GodRaysScene }           from './god_rays/GodRaysScene'
+import { GravityWellScene }       from './gravity_well/GravityWellScene'
+import { MurmurationScene }       from './murmuration/MurmurationScene'
 import { NebulaScene }            from './nebula/NebulaScene'
 import { OceanScene }             from './ocean/OceanScene'
 import { PlanetScene }            from './planet/PlanetScene'
+import { SacredGeomScene }        from './sacred_geom/SacredGeomScene'
 import { SolarSystemScene }       from './solar_system/SolarSystemScene'
 import { WireframeCityScene }     from './wireframe_city/WireframeCityScene'
 
@@ -44,16 +51,22 @@ function SceneForName({ name, props }: { name: string; props: SceneProps }) {
     case 'approaching_entity': return <ApproachingEntityScene {...props} />
     case 'aurora':             return <AuroraScene            {...props} />
     case 'black_hole':         return <BlackHoleScene         {...props} />
+    case 'cell_forms':         return <CellFormsScene         {...props} />
     case 'city_grid':          return <CityGridScene          {...props} />
     case 'cosmos_figure':      return <CosmosFigureScene      {...props} />
     case 'crystal_cave':       return <CrystalCaveScene       {...props} />
+    case 'dna_helix':          return <DnaHelixScene          {...props} />
+    case 'energy_field':       return <EnergyFieldScene       {...props} />
     case 'figure':             return <FigureScene             {...props} />
     case 'fractal':            return <FractalScene            {...props} />
     case 'galaxy':             return <GalaxyScene             {...props} />
     case 'glitch':             return <GlitchScene             {...props} />
+    case 'god_rays':           return <GodRaysScene            {...props} />
+    case 'gravity_well':       return <GravityWellScene       {...props} />
     case 'kaleidoscope':       return <KaleidoscopeScene      {...props} />
     case 'lissajous':          return <LissajousScene          {...props} />
     case 'morphing_entity':    return <MorphingEntity          {...props} />
+    case 'murmuration':        return <MurmurationScene       {...props} />
     case 'nebula':             return <NebulaScene             {...props} />
     case 'ocean':              return <OceanScene              {...props} />
     case 'particles':          return <ParticleScene           {...props} />
@@ -62,6 +75,7 @@ function SceneForName({ name, props }: { name: string; props: SceneProps }) {
     case 'plasma':             return <PlasmaScene             {...props} />
     case 'ribbon_flow':        return <RibbonFlowScene         {...props} />
     case 'ripple':             return <RippleScene             {...props} />
+    case 'sacred_geom':        return <SacredGeomScene        {...props} />
     case 'solar_system':       return <SolarSystemScene        {...props} />
     case 'star_field':         return <StarFieldScene          {...props} />
     case 'terrain':            return <TerrainScene            {...props} />
