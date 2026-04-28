@@ -7,9 +7,11 @@ import { getPaletteColors } from '@/lib/palettes'
 import type { CompositionConfig } from '@/types/composition'
 
 const DEFAULT_COMPOSITION: CompositionConfig = {
-  back:    { scene: 'particle_universe', targetOpacity: 0.25, transitionMs: 1000 },
-  mid:     { scene: 'wormhole',          targetOpacity: 0.18, transitionMs: 1000 },
-  palette: 'midnight',
+  back:              { scene: 'particle_universe', targetOpacity: 0.25, transitionMs: 1000 },
+  mid:               { scene: 'wormhole',          targetOpacity: 0.18, transitionMs: 1000 },
+  palette:           'midnight',
+  backTransition:    'warp',
+  transitionDuration: 1500,
 }
 
 export default function App() {

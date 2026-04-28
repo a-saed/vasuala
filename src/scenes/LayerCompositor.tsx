@@ -148,6 +148,11 @@ export function LayerCompositor({ composition, sceneProps }: Props) {
     }
   }, [])
 
+  useEffect(
+    () => () => { Object.values(transitionMats).forEach(m => m.dispose()) },
+    [transitionMats]
+  )
+
   // Transition scene: one mesh whose material is swapped per transition type
   const [transScene]  = useState(() => new THREE.Scene())
   const [transCamera] = useState(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1))
