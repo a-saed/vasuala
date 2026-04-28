@@ -30,33 +30,43 @@ import { WormholeScene }          from './wormhole/WormholeScene'
 
 import { ApproachingEntityScene } from './approaching_entity/ApproachingEntityScene'
 import { BlackHoleScene }         from './black_hole/BlackHoleScene'
+import { CityGridScene }          from './city_grid/CityGridScene'
 import { CosmosFigureScene }      from './cosmos_figure/CosmosFigureScene'
+import { GalaxyScene }            from './galaxy/GalaxyScene'
 import { NebulaScene }            from './nebula/NebulaScene'
+import { OceanScene }             from './ocean/OceanScene'
 import { PlanetScene }            from './planet/PlanetScene'
+import { SolarSystemScene }       from './solar_system/SolarSystemScene'
+import { WireframeCityScene }     from './wireframe_city/WireframeCityScene'
 
 function SceneForName({ name, props }: { name: string; props: SceneProps }) {
   switch (name) {
     case 'approaching_entity': return <ApproachingEntityScene {...props} />
     case 'aurora':             return <AuroraScene            {...props} />
     case 'black_hole':         return <BlackHoleScene         {...props} />
+    case 'city_grid':          return <CityGridScene          {...props} />
     case 'cosmos_figure':      return <CosmosFigureScene      {...props} />
     case 'crystal_cave':       return <CrystalCaveScene       {...props} />
     case 'figure':             return <FigureScene             {...props} />
     case 'fractal':            return <FractalScene            {...props} />
+    case 'galaxy':             return <GalaxyScene             {...props} />
     case 'glitch':             return <GlitchScene             {...props} />
     case 'kaleidoscope':       return <KaleidoscopeScene      {...props} />
     case 'lissajous':          return <LissajousScene          {...props} />
     case 'morphing_entity':    return <MorphingEntity          {...props} />
     case 'nebula':             return <NebulaScene             {...props} />
+    case 'ocean':              return <OceanScene              {...props} />
     case 'particles':          return <ParticleScene           {...props} />
     case 'particle_universe':  return <ParticleUniverse        {...props} />
     case 'planet':             return <PlanetScene             {...props} />
     case 'plasma':             return <PlasmaScene             {...props} />
     case 'ribbon_flow':        return <RibbonFlowScene         {...props} />
     case 'ripple':             return <RippleScene             {...props} />
+    case 'solar_system':       return <SolarSystemScene        {...props} />
     case 'star_field':         return <StarFieldScene          {...props} />
     case 'terrain':            return <TerrainScene            {...props} />
     case 'tunnel':             return <TunnelScene             {...props} />
+    case 'wireframe_city':     return <WireframeCityScene      {...props} />
     case 'wormhole':           return <WormholeScene           {...props} />
     default:                   return <PlasmaScene             {...props} />
   }
