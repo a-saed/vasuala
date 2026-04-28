@@ -1,16 +1,19 @@
 import type { PaletteName } from '@/types/audio'
 
 export const PALETTES: Record<PaletteName, [string, string, string]> = {
-  acid:        ['#00ff41', '#39ff14', '#ccff00'],
-  void:        ['#0d0221', '#6b2fa0', '#e040fb'],
-  neon:        ['#ff00ff', '#00ffff', '#ff6b6b'],
-  infrared:    ['#1a0000', '#ff4500', '#ffdd00'],
-  mono:        ['#111111', '#888888', '#ffffff'],
-  sunset:      ['#1a0033', '#ff6b35', '#ffd700'],
-  ocean:       ['#000d1a', '#006994', '#00ffff'],
-  techno:      ['#000000', '#00e5ff', '#ffffff'],
-  fire:        ['#0d0000', '#cc2200', '#ff9500'],
-  ultraviolet: ['#0a0015', '#5500cc', '#ff00aa'],
+  // Dark / Cinematic
+  midnight: ['#000814', '#001d3d', '#00b4d8'],  // cold infinite space
+  amber:    ['#0d0500', '#3d1a00', '#ff9500'],   // warm ancient fire
+  crimson:  ['#0d0000', '#330000', '#ff2244'],   // intense dramatic
+  ice:      ['#000d1a', '#003366', '#e8f4fd'],   // cold precision
+  ash:      ['#0a0a0a', '#2a2a2a', '#c8c8c8'],  // monochrome minimal
+
+  // Psychedelic
+  neon:   ['#0d001a', '#ff00ff', '#00ffff'],     // classic rave neon
+  acid:   ['#001a00', '#39ff14', '#ccff00'],     // toxic energetic
+  solar:  ['#1a0500', '#ff6600', '#ffdd00'],     // warm explosion
+  plasma: ['#0a0015', '#7700cc', '#ff00aa'],     // electric psychedelic
+  prism:  ['#1a0020', '#ff0088', '#0088ff'],     // full spectrum
 }
 
 export function getPaletteColors(name: PaletteName): [string, string, string] {
