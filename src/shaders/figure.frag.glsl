@@ -5,7 +5,6 @@ varying vec2 vUv;
 uniform float u_time;
 uniform float u_bass;
 uniform float u_mid;
-uniform float u_high;
 uniform float u_intensity;
 uniform float u_beatImpulse;
 uniform float u_tension;
@@ -14,7 +13,7 @@ uniform vec3  u_color0;
 uniform vec3  u_color1;
 uniform vec3  u_color2;
 
-#define MAX_STEPS 80
+#define MAX_STEPS 48
 #define MAX_DIST  8.0
 #define EPSILON   0.001
 
@@ -80,7 +79,7 @@ void main() {
     float d = sdFigure(ro + rd * t, breathe, ascent);
     if (d < EPSILON) { hit = true; break; }
     if (t > MAX_DIST) break;
-    t += d;
+    t += max(d, 0.0005);
   }
 
   if (!hit) {

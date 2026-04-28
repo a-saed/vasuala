@@ -12,7 +12,6 @@ export function FigureScene({ bands, beatImpulse, intensity, palette, tension, r
     u_time:        { value: 0 },
     u_bass:        { value: 0 },
     u_mid:         { value: 0 },
-    u_high:        { value: 0 },
     u_intensity:   { value: 1 },
     u_beatImpulse: { value: 0 },
     u_tension:     { value: 0 },
@@ -29,7 +28,6 @@ export function FigureScene({ bands, beatImpulse, intensity, palette, tension, r
     u.u_time.value        = clock.getElapsedTime()
     u.u_bass.value        = bands.bass
     u.u_mid.value         = bands.mid
-    u.u_high.value        = bands.high
     u.u_intensity.value   = intensity
     u.u_beatImpulse.value = beatImpulse
     u.u_tension.value     = tension
