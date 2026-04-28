@@ -15,6 +15,9 @@ export function GravityWellScene({ bands, beatImpulse, intensity, palette, tensi
 
   const wireColorRef = useRef(new THREE.Color())
 
+  const planeGeo = useMemo(() => new THREE.PlaneGeometry(8, 8, 120, 120), [])
+  useEffect(() => () => planeGeo.dispose(), [planeGeo])
+
   const { solidMat, wireMat } = useMemo(() => {
     const solidMat = new THREE.ShaderMaterial({
       vertexShader:   gravityVert,
@@ -81,11 +84,11 @@ export function GravityWellScene({ bands, beatImpulse, intensity, palette, tensi
   return (
     <>
       <mesh ref={solidRef} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[8, 8, 120, 120]} />
+        <primitive object={planeGeo} attach="geometry" />
         <primitive object={solidMat} attach="material" />
       </mesh>
       <mesh ref={wireRef} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[8, 8, 120, 120]} />
+        <primitive object={planeGeo} attach="geometry" />
         <primitive object={wireMat} attach="material" />
       </mesh>
     </>
