@@ -2,7 +2,6 @@ varying vec2 vUv;
 
 uniform float u_time;
 uniform float u_bass;
-uniform float u_mid;
 uniform float u_intensity;
 uniform float u_beatImpulse;
 uniform float u_tension;
