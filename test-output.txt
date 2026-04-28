@@ -1,0 +1,29 @@
+
+> vasuala@0.1.0 test /home/asaed/apdo/projects/vasuala
+> vitest run
+
+
+ RUN  v4.1.5 /home/asaed/apdo/projects/vasuala
+
+ ❯ src/engine/narrative/__tests__/Conductor.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/narrative/__tests__/Conductor.test.ts [ src/engine/narrative/__tests__/Conductor.test.ts ]
+Error: Cannot find module '../Conductor' imported from /home/asaed/apdo/projects/vasuala/src/engine/narrative/__tests__/Conductor.test.ts
+ ❯ src/engine/narrative/__tests__/Conductor.test.ts:2:1
+      1| import { describe, it, expect, beforeEach } from 'vitest'
+      2| import { Conductor } from '../Conductor'
+       | ^
+      3|
+      4| describe('Conductor', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  11 passed (11)
+   Start at  14:43:53
+   Duration  439ms (transform 217ms, setup 0ms, import 222ms, tests 44ms, environment 0ms)
+
+ ELIFECYCLE  Test failed. See above for more details.
