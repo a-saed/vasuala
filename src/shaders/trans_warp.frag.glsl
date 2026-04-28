@@ -14,7 +14,10 @@ void main() {
   float warpStrength = sin(sp * 3.14159) * 0.18;
 
   vec2 fromUV = clamp(domainWarp(vUv * 3.0, warpStrength) / 3.0, 0.0, 1.0);
-  vec2 toUV   = clamp(domainWarp((vUv + vec2(1.7, 2.3)) * 3.0, warpStrength) / 3.0, 0.0, 1.0);
+
+  vec2 toNoiseIn = vUv * 3.0 + vec2(5.1, 6.9);
+  vec2 toWarped  = domainWarp(toNoiseIn, warpStrength);
+  vec2 toUV      = clamp(vUv + (toWarped - toNoiseIn) / 3.0, 0.0, 1.0);
 
   vec3 from = texture2D(u_from, fromUV).rgb;
   vec3 to   = texture2D(u_to,   toUV).rgb;
