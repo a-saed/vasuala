@@ -1,13 +1,17 @@
 import type { SceneName, PaletteName } from './audio'
 
+export type TransitionType = 'zoom_in' | 'zoom_out' | 'shatter' | 'dissolve' | 'warp'
+
 export interface LayerConfig {
   scene:         SceneName
-  targetOpacity: number   // desired opacity; compositor lerps toward this
-  transitionMs:  number   // lerp characteristic time in ms
+  targetOpacity: number
+  transitionMs:  number
 }
 
 export interface CompositionConfig {
-  back:    LayerConfig   // 3D scene — renders first
-  mid:     LayerConfig   // shader scene — additively blended over back
-  palette: PaletteName
+  back:               LayerConfig
+  mid:                LayerConfig
+  palette:            PaletteName
+  backTransition:     TransitionType  // used when back.scene changes
+  transitionDuration: number          // ms — how long the scene transition animation plays
 }
