@@ -48,7 +48,7 @@ float scene(vec3 p) {
   float ceil_  = crystal(vec3(loc.x, -loc.y + 0.8, loc.z), seed + 100.0);
 
   // Interior corridor walls — camera stays inside
-  float walls = -sdBox(q, vec3(3.2, 2.2, 80.0));
+  float walls = -sdBox(q, vec3(3.2, 2.2, 400.0));
 
   float d = min(floor_, ceil_);
   d = max(d, -walls);
