@@ -8,7 +8,7 @@ describe('Conductor', () => {
 
   it('initializes within sparse pools', () => {
     const s = c.state
-    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole']).toContain(s.back.scene)
+    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system']).toContain(s.back.scene)
     expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
     expect(['zoom_in', 'zoom_out', 'shatter', 'dissolve', 'warp']).toContain(s.backTransition)
@@ -59,7 +59,7 @@ describe('Conductor', () => {
     c.update('peak', 0)
     c.reset()
     const s = c.state
-    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole']).toContain(s.back.scene)
+    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system']).toContain(s.back.scene)
     expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
     expect(s.transitionDuration).toBe(1500)

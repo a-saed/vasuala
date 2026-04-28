@@ -5,7 +5,8 @@ import type { CompositionConfig, LayerConfig, TransitionType } from '@/types/com
 type BackScene = Extract<SceneName,
   | 'particle_universe' | 'morphing_entity' | 'terrain'
   | 'star_field' | 'figure' | 'crystal_cave' | 'ribbon_flow'
-  | 'cosmos_figure' | 'planet' | 'black_hole' | 'nebula' | 'approaching_entity'>
+  | 'cosmos_figure' | 'planet' | 'black_hole' | 'nebula' | 'approaching_entity'
+  | 'galaxy' | 'solar_system' | 'city_grid' | 'wireframe_city' | 'ocean'>
 
 type MidScene = Extract<SceneName,
   | 'plasma' | 'kaleidoscope' | 'wormhole' | 'tunnel'
@@ -23,7 +24,7 @@ interface PhaseTarget {
 
 const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
   sparse: {
-    backPool:           ['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole'],
+    backPool:           ['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system'],
     backOpacity:        0.25,
     midPool:            ['wormhole', 'aurora', 'ripple'],
     midOpacity:         0.18,
@@ -32,7 +33,7 @@ const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
     transitionDuration: 1500,
   },
   building: {
-    backPool:           ['crystal_cave', 'particle_universe', 'star_field', 'approaching_entity'],
+    backPool:           ['crystal_cave', 'particle_universe', 'star_field', 'approaching_entity', 'city_grid', 'ocean', 'wireframe_city'],
     backOpacity:        0.55,
     midPool:            ['aurora', 'kaleidoscope', 'tunnel'],
     midOpacity:         0.45,
@@ -50,7 +51,7 @@ const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
     transitionDuration: 1500,
   },
   drop: {
-    backPool:           ['particle_universe', 'ribbon_flow', 'black_hole'],
+    backPool:           ['particle_universe', 'ribbon_flow', 'black_hole', 'galaxy'],
     backOpacity:        1.00,
     midPool:            ['fractal', 'lissajous'],
     midOpacity:         0.00,
@@ -89,6 +90,9 @@ const TRANSITION_MAP: Partial<Record<string, TransitionType>> = {
   'ocean->city_grid':                  'zoom_out',
   'murmuration->sacred_geom':          'warp',
   'galaxy->planet':                    'zoom_in',
+  'solar_system->planet':              'zoom_in',
+  'ocean->cosmos_figure':              'zoom_out',
+  'city_grid->wireframe_city':         'zoom_in',
 }
 
 const MID_ROTATION_MS = 45_000
