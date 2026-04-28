@@ -19,7 +19,7 @@ void main() {
   vec2 target = vec2(-0.745428, 0.113009);
 
   // Zoom in with tension; beat causes a brief zoom-out
-  float zoom = pow(2.0, -0.8 - u_tension * 5.0 - u_time * 0.04);
+  float zoom = pow(2.0, -0.8 - u_tension * 5.0 - clamp(u_time * 0.04, 0.0, 8.0));
   zoom *= 1.0 + u_beatImpulse * 2.5;
 
   vec2 c = uv * zoom + target;

@@ -7,7 +7,7 @@ type BackScene = Extract<SceneName,
   | 'star_field' | 'figure' | 'crystal_cave' | 'ribbon_flow'>
 
 type MidScene = Extract<SceneName,
-  | 'plasma' | 'kaleidoscope' | 'wormhole' | 'tunnel' | 'glitch'
+  | 'plasma' | 'kaleidoscope' | 'wormhole' | 'tunnel'
   | 'aurora' | 'ripple' | 'fractal' | 'lissajous'>
 
 interface PhaseTarget {
