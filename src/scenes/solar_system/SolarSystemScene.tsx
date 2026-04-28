@@ -41,7 +41,7 @@ export function SolarSystemScene({ bands, beatImpulse, intensity, palette, tensi
       meshes.push(mesh)
 
       // Rings for outer planets
-      if ((p as { rings?: boolean }).rings) {
+      if ('rings' in p && p.rings) {
         const ringGeo = new THREE.RingGeometry(p.r * 1.4, p.r * 2.2, 32)
         const ringMat = new THREE.MeshBasicMaterial({
           color: new THREE.Color(palette[1]).multiplyScalar(0.6),
