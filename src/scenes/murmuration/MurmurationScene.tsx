@@ -58,9 +58,9 @@ export function MurmurationScene({ bands, beatImpulse, intensity, palette, tensi
 
   const pingRef = useRef({ posRead: posA, posWrite: posB, velRead: velA, velWrite: velB })
 
-  const [computeScene] = useState(() => new THREE.Scene())
-  const [computeCamera] = useState(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1))
-  const computeQuadRef = useRef<THREE.Mesh | null>(null)
+  const [velComputeScene] = useState(() => new THREE.Scene())
+  const [posComputeScene] = useState(() => new THREE.Scene())
+  const [computeCamera]   = useState(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1))
 
   const velMat = useMemo(() => new THREE.ShaderMaterial({
     vertexShader:   tunnelVert,
@@ -74,7 +74,6 @@ export function MurmurationScene({ bands, beatImpulse, intensity, palette, tensi
       u_intensity:   { value: 1 },
       u_beatImpulse: { value: 0 },
       u_tension:     { value: 0 },
-      u_delta:       { value: 0.016 },
     },
     depthWrite: false,
     depthTest:  false,
@@ -126,10 +125,11 @@ export function MurmurationScene({ bands, beatImpulse, intensity, palette, tensi
   }, [])
 
   useEffect(() => {
-    const geo  = new THREE.PlaneGeometry(2, 2)
-    const mesh = new THREE.Mesh(geo, velMat)
-    computeScene.add(mesh)
-    computeQuadRef.current = mesh
+    const geo     = new THREE.PlaneGeometry(2, 2)
+    const velMesh = new THREE.Mesh(geo, velMat)
+    const posMesh = new THREE.Mesh(geo, posMat)
+    velComputeScene.add(velMesh)
+    posComputeScene.add(posMesh)
 
     const seedScene  = new THREE.Scene()
     const seedCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
@@ -152,11 +152,9 @@ export function MurmurationScene({ bands, beatImpulse, intensity, palette, tensi
     runSeed(SEED_VEL_FRAG, [velA, velB])
     gl.setRenderTarget(null)
 
-    renderMat.uniforms.u_posTex.value = posA.texture
-    renderMat.uniforms.u_velTex.value = velA.texture
-
     return () => {
-      computeScene.remove(mesh)
+      velComputeScene.remove(velMesh)
+      posComputeScene.remove(posMesh)
       geo.dispose()
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -181,23 +179,17 @@ export function MurmurationScene({ bands, beatImpulse, intensity, palette, tensi
     vu.u_intensity.value   = intensity
     vu.u_beatImpulse.value = beatImpulse
     vu.u_tension.value     = tension
-    vu.u_delta.value       = dt
 
-    const quad = computeQuadRef.current
-    if (!quad) return
-
-    quad.material = velMat
     gl.setRenderTarget(velWrite)
-    gl.render(computeScene, computeCamera)
+    gl.render(velComputeScene, computeCamera)
 
     const pu = posMat.uniforms
     pu.u_posTex.value = posRead.texture
     pu.u_velTex.value = velWrite.texture
     pu.u_delta.value  = dt
 
-    quad.material = posMat
     gl.setRenderTarget(posWrite)
-    gl.render(computeScene, computeCamera)
+    gl.render(posComputeScene, computeCamera)
 
     gl.setRenderTarget(null)
 

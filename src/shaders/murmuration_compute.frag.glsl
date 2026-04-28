@@ -8,7 +8,6 @@ uniform float     u_high;
 uniform float     u_intensity;
 uniform float     u_beatImpulse;
 uniform float     u_tension;
-uniform float     u_delta;
 
 const float SEP_STR   = 0.55;
 const float ALI_STR   = 0.22;
