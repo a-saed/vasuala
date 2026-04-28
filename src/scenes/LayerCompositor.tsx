@@ -5,28 +5,44 @@ import type { SceneProps } from '@/types/audio'
 import type { CompositionConfig } from '@/types/composition'
 import tunnelVert    from '@/shaders/tunnel.vert.glsl'
 import compositeFrag from '@/shaders/composite.frag.glsl'
-import { GlitchScene }        from './glitch/GlitchScene'
-import { KaleidoscopeScene }  from './kaleidoscope/KaleidoscopeScene'
-import { MorphingEntity }     from './entity/MorphingEntity'
-import { ParticleScene }      from './particles/ParticleScene'
-import { ParticleUniverse }   from './particles3d/ParticleUniverse'
-import { PlasmaScene }        from './plasma/PlasmaScene'
-import { TerrainScene }       from './terrain/TerrainScene'
-import { TunnelScene }        from './tunnel/TunnelScene'
-import { WormholeScene }      from './wormhole/WormholeScene'
+import { AuroraScene }       from './aurora/AuroraScene'
+import { CrystalCaveScene }  from './crystal_cave/CrystalCaveScene'
+import { FigureScene }       from './figure/FigureScene'
+import { FractalScene }      from './fractal/FractalScene'
+import { GlitchScene }       from './glitch/GlitchScene'
+import { KaleidoscopeScene } from './kaleidoscope/KaleidoscopeScene'
+import { LissajousScene }    from './lissajous/LissajousScene'
+import { MorphingEntity }    from './entity/MorphingEntity'
+import { ParticleScene }     from './particles/ParticleScene'
+import { ParticleUniverse }  from './particles3d/ParticleUniverse'
+import { PlasmaScene }       from './plasma/PlasmaScene'
+import { RibbonFlowScene }   from './ribbon_flow/RibbonFlowScene'
+import { RippleScene }       from './ripple/RippleScene'
+import { StarFieldScene }    from './star_field/StarFieldScene'
+import { TerrainScene }      from './terrain/TerrainScene'
+import { TunnelScene }       from './tunnel/TunnelScene'
+import { WormholeScene }     from './wormhole/WormholeScene'
 
 function SceneForName({ name, props }: { name: string; props: SceneProps }) {
   switch (name) {
-    case 'plasma':            return <PlasmaScene       {...props} />
-    case 'kaleidoscope':      return <KaleidoscopeScene {...props} />
-    case 'wormhole':          return <WormholeScene      {...props} />
-    case 'tunnel':            return <TunnelScene        {...props} />
-    case 'glitch':            return <GlitchScene        {...props} />
-    case 'particles':         return <ParticleScene      {...props} />
-    case 'particle_universe': return <ParticleUniverse   {...props} />
-    case 'morphing_entity':   return <MorphingEntity     {...props} />
-    case 'terrain':           return <TerrainScene       {...props} />
-    default:                  return <PlasmaScene        {...props} />
+    case 'aurora':           return <AuroraScene        {...props} />
+    case 'crystal_cave':     return <CrystalCaveScene   {...props} />
+    case 'figure':           return <FigureScene         {...props} />
+    case 'fractal':          return <FractalScene        {...props} />
+    case 'glitch':           return <GlitchScene         {...props} />
+    case 'kaleidoscope':     return <KaleidoscopeScene  {...props} />
+    case 'lissajous':        return <LissajousScene      {...props} />
+    case 'morphing_entity':  return <MorphingEntity      {...props} />
+    case 'particles':        return <ParticleScene       {...props} />
+    case 'particle_universe':return <ParticleUniverse    {...props} />
+    case 'plasma':           return <PlasmaScene         {...props} />
+    case 'ribbon_flow':      return <RibbonFlowScene     {...props} />
+    case 'ripple':           return <RippleScene         {...props} />
+    case 'star_field':       return <StarFieldScene      {...props} />
+    case 'terrain':          return <TerrainScene        {...props} />
+    case 'tunnel':           return <TunnelScene         {...props} />
+    case 'wormhole':         return <WormholeScene       {...props} />
+    default:                 return <PlasmaScene         {...props} />
   }
 }
 
