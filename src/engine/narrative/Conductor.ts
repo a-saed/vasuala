@@ -6,11 +6,13 @@ type BackScene = Extract<SceneName,
   | 'particle_universe' | 'morphing_entity' | 'terrain'
   | 'star_field' | 'figure' | 'crystal_cave' | 'ribbon_flow'
   | 'cosmos_figure' | 'planet' | 'black_hole' | 'nebula' | 'approaching_entity'
-  | 'galaxy' | 'solar_system' | 'city_grid' | 'wireframe_city' | 'ocean'>
+  | 'galaxy' | 'solar_system' | 'city_grid' | 'wireframe_city' | 'ocean'
+  | 'murmuration' | 'sacred_geom' | 'gravity_well' | 'dna_helix' | 'cell_forms'>
 
 type MidScene = Extract<SceneName,
   | 'plasma' | 'kaleidoscope' | 'wormhole' | 'tunnel'
-  | 'aurora' | 'ripple' | 'fractal' | 'lissajous'>
+  | 'aurora' | 'ripple' | 'fractal' | 'lissajous'
+  | 'god_rays' | 'energy_field'>
 
 interface PhaseTarget {
   backPool:           BackScene[]
@@ -26,7 +28,7 @@ const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
   sparse: {
     backPool:           ['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system'],
     backOpacity:        0.25,
-    midPool:            ['wormhole', 'aurora', 'ripple'],
+    midPool:            ['wormhole', 'aurora', 'ripple', 'god_rays'],
     midOpacity:         0.18,
     transitionMs:       3000,
     palettePool:        ['midnight', 'ash', 'ice'],
@@ -35,23 +37,23 @@ const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
   building: {
     backPool:           ['crystal_cave', 'particle_universe', 'star_field', 'approaching_entity', 'city_grid', 'ocean', 'wireframe_city'],
     backOpacity:        0.55,
-    midPool:            ['aurora', 'kaleidoscope', 'tunnel'],
+    midPool:            ['aurora', 'kaleidoscope', 'tunnel', 'energy_field'],
     midOpacity:         0.45,
     transitionMs:       1800,
     palettePool:        ['midnight', 'amber', 'crimson'],
     transitionDuration: 1500,
   },
   peak: {
-    backPool:           ['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure'],
+    backPool:           ['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure', 'murmuration', 'sacred_geom', 'dna_helix'],
     backOpacity:        0.80,
-    midPool:            ['plasma', 'fractal', 'lissajous'],
+    midPool:            ['plasma', 'fractal', 'lissajous', 'god_rays'],
     midOpacity:         0.60,
     transitionMs:       1500,
     palettePool:        ['neon', 'acid', 'solar', 'plasma'],
     transitionDuration: 1500,
   },
   drop: {
-    backPool:           ['particle_universe', 'ribbon_flow', 'black_hole', 'galaxy'],
+    backPool:           ['particle_universe', 'ribbon_flow', 'black_hole', 'galaxy', 'gravity_well'],
     backOpacity:        1.00,
     midPool:            ['fractal', 'lissajous'],
     midOpacity:         0.00,
@@ -60,9 +62,9 @@ const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
     transitionDuration: 750,
   },
   falling: {
-    backPool:           ['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula'],
+    backPool:           ['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula', 'cell_forms'],
     backOpacity:        0.65,
-    midPool:            ['ripple', 'wormhole', 'aurora'],
+    midPool:            ['ripple', 'wormhole', 'aurora', 'energy_field'],
     midOpacity:         0.38,
     transitionMs:       2000,
     palettePool:        ['amber', 'crimson', 'plasma'],
@@ -93,6 +95,10 @@ const TRANSITION_MAP: Partial<Record<string, TransitionType>> = {
   'solar_system->planet':              'zoom_in',
   'ocean->cosmos_figure':              'zoom_out',
   'city_grid->wireframe_city':         'zoom_in',
+  'cosmos_figure->sacred_geom':        'dissolve',
+  'sacred_geom->gravity_well':         'zoom_in',
+  'dna_helix->cell_forms':             'dissolve',
+  'gravity_well->black_hole':          'zoom_in',
 }
 
 const MID_ROTATION_MS = 45_000

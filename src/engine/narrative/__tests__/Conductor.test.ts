@@ -9,7 +9,7 @@ describe('Conductor', () => {
   it('initializes within sparse pools', () => {
     const s = c.state
     expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system']).toContain(s.back.scene)
-    expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
+    expect(['wormhole', 'aurora', 'ripple', 'god_rays']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
     expect(['zoom_in', 'zoom_out', 'shatter', 'dissolve', 'warp']).toContain(s.backTransition)
     expect(s.transitionDuration).toBe(1500)
@@ -18,8 +18,8 @@ describe('Conductor', () => {
   it('peak phase picks from peak pools', () => {
     c.update('peak', 0)
     const s = c.state
-    expect(['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure']).toContain(s.back.scene)
-    expect(['plasma', 'fractal', 'lissajous']).toContain(s.mid.scene)
+    expect(['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure', 'murmuration', 'sacred_geom', 'dna_helix']).toContain(s.back.scene)
+    expect(['plasma', 'fractal', 'lissajous', 'god_rays']).toContain(s.mid.scene)
     expect(['neon', 'acid', 'solar', 'plasma']).toContain(s.palette)
     expect(s.back.targetOpacity).toBe(0.80)
     expect(s.mid.targetOpacity).toBe(0.60)
@@ -28,7 +28,7 @@ describe('Conductor', () => {
 
   it('falling phase picks from falling pools', () => {
     c.update('falling', 0)
-    expect(['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula']).toContain(c.state.back.scene)
+    expect(['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula', 'cell_forms']).toContain(c.state.back.scene)
     expect(c.state.back.targetOpacity).toBe(0.65)
   })
 
@@ -45,7 +45,7 @@ describe('Conductor', () => {
     const first = c.state.mid.scene
     c.update('peak', 46_000)
     const second = c.state.mid.scene
-    expect(['plasma', 'fractal', 'lissajous']).toContain(second)
+    expect(['plasma', 'fractal', 'lissajous', 'god_rays']).toContain(second)
     expect(second).not.toBe(first)
   })
 
@@ -60,7 +60,7 @@ describe('Conductor', () => {
     c.reset()
     const s = c.state
     expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole', 'galaxy', 'solar_system']).toContain(s.back.scene)
-    expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
+    expect(['wormhole', 'aurora', 'ripple', 'god_rays']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
     expect(s.transitionDuration).toBe(1500)
   })
