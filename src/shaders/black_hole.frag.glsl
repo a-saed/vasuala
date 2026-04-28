@@ -31,7 +31,8 @@ void main() {
   float stars=star(starUV,22.0,vec2(0.0))*0.9+star(starUV,14.0,vec2(0.13,0.27))*0.5;
 
   float ringDist=abs(dist-photonSphere*1.1);
-  float eRing=exp(-ringDist*ringDist*600.0)*1.8;
+  float ringSharpness = 600.0 + u_tension * 800.0; // tension tightens the ring
+  float eRing=exp(-ringDist*ringDist*ringSharpness)*1.8;
   eRing*=1.0+u_bass*u_intensity*0.9+u_beatImpulse*0.7;
 
   float diskInner=0.22, diskOuter=0.60;

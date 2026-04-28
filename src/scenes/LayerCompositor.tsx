@@ -28,23 +28,10 @@ import { TerrainScene }           from './terrain/TerrainScene'
 import { TunnelScene }            from './tunnel/TunnelScene'
 import { WormholeScene }          from './wormhole/WormholeScene'
 
-// Phase 1 scenes — imported but components not yet created (Tasks 5-9)
-// These imports will cause TypeScript errors until Tasks 5-9 are complete.
-// That is expected — this file is committed as-is and errors clear task by task.
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — created in Task 8
 import { ApproachingEntityScene } from './approaching_entity/ApproachingEntityScene'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — created in Task 6
 import { BlackHoleScene }         from './black_hole/BlackHoleScene'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — created in Task 5
 import { CosmosFigureScene }      from './cosmos_figure/CosmosFigureScene'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — created in Task 9
 import { NebulaScene }            from './nebula/NebulaScene'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — created in Task 7
 import { PlanetScene }            from './planet/PlanetScene'
 
 function SceneForName({ name, props }: { name: string; props: SceneProps }) {

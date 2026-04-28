@@ -80,7 +80,9 @@ void main() {
   float diff=max(0.0,dot(n,lDir)), spec=pow(max(0.0,dot(reflect(-lDir,n),-rd)),7.0);
   float height=_fbm(normalize(p).xy*4.2)*0.5+0.5;
   vec3 surfC=mix(u_color1,u_color2,height);
-  vec3 col=surfC*(0.05+diff*0.7)+u_color2*spec*0.3;
+  float bass = u_bass * u_intensity;
+  vec3 col=surfC*(0.05+diff*0.7)+u_color2*spec*(0.3+bass*0.4);
+  col+=u_color2*bass*0.15; // bass inner glow on surface
   col+=u_beatImpulse*u_color2*spec*0.6;
   col+=u_tension*u_color1*0.12;
   gl_FragColor=vec4(clamp(col,0.0,2.5),1.0);
