@@ -4,36 +4,40 @@ import { Conductor } from '../Conductor'
 describe('Conductor', () => {
   let c: Conductor
 
-  beforeEach(() => { c = new Conductor(42) }) // fixed seed for determinism
+  beforeEach(() => { c = new Conductor(42) })
 
   it('initializes within sparse pools', () => {
     const s = c.state
-    expect(['star_field', 'particle_universe', 'terrain']).toContain(s.back.scene)
+    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole']).toContain(s.back.scene)
     expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
+    expect(['zoom_in', 'zoom_out', 'shatter', 'dissolve', 'warp']).toContain(s.backTransition)
+    expect(s.transitionDuration).toBe(1500)
   })
 
   it('peak phase picks from peak pools', () => {
     c.update('peak', 0)
     const s = c.state
-    expect(['particle_universe', 'ribbon_flow', 'figure']).toContain(s.back.scene)
+    expect(['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure']).toContain(s.back.scene)
     expect(['plasma', 'fractal', 'lissajous']).toContain(s.mid.scene)
     expect(['neon', 'acid', 'solar', 'plasma']).toContain(s.palette)
     expect(s.back.targetOpacity).toBe(0.80)
     expect(s.mid.targetOpacity).toBe(0.60)
+    expect(s.transitionDuration).toBe(1500)
   })
 
   it('falling phase picks from falling pools', () => {
     c.update('falling', 0)
-    expect(['figure', 'morphing_entity', 'crystal_cave']).toContain(c.state.back.scene)
+    expect(['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula']).toContain(c.state.back.scene)
     expect(c.state.back.targetOpacity).toBe(0.65)
   })
 
-  it('drop phase zeroes mid opacity instantly', () => {
+  it('drop phase zeroes mid opacity instantly and uses short transition', () => {
     c.update('drop', 0)
     expect(c.state.mid.targetOpacity).toBe(0.00)
     expect(c.state.mid.transitionMs).toBe(0)
     expect(c.state.back.targetOpacity).toBe(1.00)
+    expect(c.state.transitionDuration).toBe(750)
   })
 
   it('mid rotation stays within the current phase pool', () => {
@@ -45,12 +49,19 @@ describe('Conductor', () => {
     expect(second).not.toBe(first)
   })
 
-  it('reset returns to sparse pools', () => {
+  it('backTransition is a valid TransitionType on any phase change', () => {
+    c.update('building', 0)
+    c.update('peak', 1000)
+    expect(['zoom_in', 'zoom_out', 'shatter', 'dissolve', 'warp']).toContain(c.state.backTransition)
+  })
+
+  it('reset returns to sparse pools with default transition', () => {
     c.update('peak', 0)
     c.reset()
     const s = c.state
-    expect(['star_field', 'particle_universe', 'terrain']).toContain(s.back.scene)
+    expect(['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole']).toContain(s.back.scene)
     expect(['wormhole', 'aurora', 'ripple']).toContain(s.mid.scene)
     expect(['midnight', 'ash', 'ice']).toContain(s.palette)
+    expect(s.transitionDuration).toBe(1500)
   })
 })

@@ -1,65 +1,94 @@
 import type { AudioPhase } from '@/types/narrative'
 import type { SceneName, PaletteName } from '@/types/audio'
-import type { CompositionConfig, LayerConfig } from '@/types/composition'
+import type { CompositionConfig, LayerConfig, TransitionType } from '@/types/composition'
 
 type BackScene = Extract<SceneName,
   | 'particle_universe' | 'morphing_entity' | 'terrain'
-  | 'star_field' | 'figure' | 'crystal_cave' | 'ribbon_flow'>
+  | 'star_field' | 'figure' | 'crystal_cave' | 'ribbon_flow'
+  | 'cosmos_figure' | 'planet' | 'black_hole' | 'nebula' | 'approaching_entity'>
 
 type MidScene = Extract<SceneName,
   | 'plasma' | 'kaleidoscope' | 'wormhole' | 'tunnel'
   | 'aurora' | 'ripple' | 'fractal' | 'lissajous'>
 
 interface PhaseTarget {
-  backPool:     BackScene[]
-  backOpacity:  number
-  midPool:      MidScene[]
-  midOpacity:   number
-  transitionMs: number
-  palettePool:  PaletteName[]
+  backPool:           BackScene[]
+  backOpacity:        number
+  midPool:            MidScene[]
+  midOpacity:         number
+  transitionMs:       number
+  palettePool:        PaletteName[]
+  transitionDuration: number
 }
 
 const PHASE_TARGETS: Record<AudioPhase, PhaseTarget> = {
   sparse: {
-    backPool:     ['star_field', 'particle_universe', 'terrain'],
-    backOpacity:  0.25,
-    midPool:      ['wormhole', 'aurora', 'ripple'],
-    midOpacity:   0.18,
-    transitionMs: 3000,
-    palettePool:  ['midnight', 'ash', 'ice'],
+    backPool:           ['star_field', 'particle_universe', 'terrain', 'nebula', 'planet', 'black_hole'],
+    backOpacity:        0.25,
+    midPool:            ['wormhole', 'aurora', 'ripple'],
+    midOpacity:         0.18,
+    transitionMs:       3000,
+    palettePool:        ['midnight', 'ash', 'ice'],
+    transitionDuration: 1500,
   },
   building: {
-    backPool:     ['crystal_cave', 'particle_universe', 'star_field'],
-    backOpacity:  0.55,
-    midPool:      ['aurora', 'kaleidoscope', 'tunnel'],
-    midOpacity:   0.45,
-    transitionMs: 1800,
-    palettePool:  ['midnight', 'amber', 'crimson'],
+    backPool:           ['crystal_cave', 'particle_universe', 'star_field', 'approaching_entity'],
+    backOpacity:        0.55,
+    midPool:            ['aurora', 'kaleidoscope', 'tunnel'],
+    midOpacity:         0.45,
+    transitionMs:       1800,
+    palettePool:        ['midnight', 'amber', 'crimson'],
+    transitionDuration: 1500,
   },
   peak: {
-    backPool:     ['particle_universe', 'ribbon_flow', 'figure'],
-    backOpacity:  0.80,
-    midPool:      ['plasma', 'fractal', 'lissajous'],
-    midOpacity:   0.60,
-    transitionMs: 1500,
-    palettePool:  ['neon', 'acid', 'solar', 'plasma'],
+    backPool:           ['particle_universe', 'ribbon_flow', 'figure', 'cosmos_figure'],
+    backOpacity:        0.80,
+    midPool:            ['plasma', 'fractal', 'lissajous'],
+    midOpacity:         0.60,
+    transitionMs:       1500,
+    palettePool:        ['neon', 'acid', 'solar', 'plasma'],
+    transitionDuration: 1500,
   },
   drop: {
-    backPool:     ['particle_universe', 'ribbon_flow'],
-    backOpacity:  1.00,
-    midPool:      ['fractal', 'lissajous'],
-    midOpacity:   0.00,
-    transitionMs: 0,
-    palettePool:  ['solar', 'neon', 'prism'],
+    backPool:           ['particle_universe', 'ribbon_flow', 'black_hole'],
+    backOpacity:        1.00,
+    midPool:            ['fractal', 'lissajous'],
+    midOpacity:         0.00,
+    transitionMs:       0,
+    palettePool:        ['solar', 'neon', 'prism'],
+    transitionDuration: 750,
   },
   falling: {
-    backPool:     ['figure', 'morphing_entity', 'crystal_cave'],
-    backOpacity:  0.65,
-    midPool:      ['ripple', 'wormhole', 'aurora'],
-    midOpacity:   0.38,
-    transitionMs: 2000,
-    palettePool:  ['amber', 'crimson', 'plasma'],
+    backPool:           ['figure', 'morphing_entity', 'crystal_cave', 'cosmos_figure', 'approaching_entity', 'nebula'],
+    backOpacity:        0.65,
+    midPool:            ['ripple', 'wormhole', 'aurora'],
+    midOpacity:         0.38,
+    transitionMs:       2000,
+    palettePool:        ['amber', 'crimson', 'plasma'],
+    transitionDuration: 1500,
   },
+}
+
+// FROM->TO lookup — key: "fromScene->toScene"
+const TRANSITION_MAP: Partial<Record<string, TransitionType>> = {
+  'star_field->planet':                'zoom_in',
+  'star_field->black_hole':            'zoom_in',
+  'nebula->planet':                    'zoom_in',
+  'nebula->cosmos_figure':             'dissolve',
+  'planet->city_grid':                 'zoom_in',
+  'planet->cosmos_figure':             'zoom_out',
+  'planet->approaching_entity':        'zoom_out',
+  'black_hole->star_field':            'zoom_out',
+  'black_hole->galaxy':                'zoom_out',
+  'city_grid->cosmos_figure':          'zoom_out',
+  'cosmos_figure->black_hole':         'zoom_in',
+  'cosmos_figure->murmuration':        'dissolve',
+  'approaching_entity->cosmos_figure': 'dissolve',
+  'approaching_entity->black_hole':    'zoom_in',
+  'crystal_cave->fractal':             'zoom_in',
+  'ocean->city_grid':                  'zoom_out',
+  'murmuration->sacred_geom':          'warp',
+  'galaxy->planet':                    'zoom_in',
 }
 
 const MID_ROTATION_MS = 45_000
@@ -69,23 +98,23 @@ function makeLayer(scene: SceneName, targetOpacity: number, transitionMs: number
 }
 
 export class Conductor {
-  private _back:    LayerConfig
-  private _mid:     LayerConfig
-  private _palette: PaletteName
+  private _back:               LayerConfig
+  private _mid:                LayerConfig
+  private _palette:            PaletteName
+  private _backTransition:     TransitionType = 'warp'
+  private _transitionDuration: number         = 1500
 
-  private midSinceMs    = 0
+  private midSinceMs = 0
   private prevPhase: AudioPhase | null = null
   private lcg: number
 
   constructor(seed: number = Date.now()) {
     this.lcg = seed >>> 0
-    const t       = PHASE_TARGETS['sparse']
-    const back    = this._pickFrom(t.backPool)
-    const mid     = this._pickFrom(t.midPool)
-    const palette = this._pickFrom(t.palettePool)
-    this._back    = makeLayer(back, t.backOpacity, 1000)
-    this._mid     = makeLayer(mid,  t.midOpacity,  1000)
-    this._palette = palette
+    const t           = PHASE_TARGETS['sparse']
+    this._back        = makeLayer(this._pickFrom(t.backPool), t.backOpacity, 1000)
+    this._mid         = makeLayer(this._pickFrom(t.midPool),  t.midOpacity,  1000)
+    this._palette     = this._pickFrom(t.palettePool)
+    this._transitionDuration = t.transitionDuration
   }
 
   private _nextUint(): number {
@@ -101,19 +130,25 @@ export class Conductor {
 
   get state(): CompositionConfig {
     return {
-      back:    { ...this._back },
-      mid:     { ...this._mid },
-      palette: this._palette,
+      back:               { ...this._back },
+      mid:                { ...this._mid },
+      palette:            this._palette,
+      backTransition:     this._backTransition,
+      transitionDuration: this._transitionDuration,
     }
   }
 
   update(phase: AudioPhase, nowMs: number): void {
-    const t           = PHASE_TARGETS[phase]
+    const t            = PHASE_TARGETS[phase]
     const phaseChanged = phase !== this.prevPhase
-    this.prevPhase    = phase
+    this.prevPhase     = phase
+
+    this._transitionDuration = t.transitionDuration
 
     if (phaseChanged) {
       const newBack = this._pickFrom(t.backPool, this._back.scene as BackScene)
+      const key     = `${this._back.scene as string}->${newBack as string}`
+      this._backTransition = TRANSITION_MAP[key] ?? 'warp'
       this._back    = makeLayer(newBack, t.backOpacity, t.transitionMs)
       this._mid     = makeLayer(this._pickFrom(t.midPool), t.midOpacity, t.transitionMs)
       this._palette = this._pickFrom(t.palettePool)
@@ -121,11 +156,9 @@ export class Conductor {
       return
     }
 
-    // Same phase — update opacities
     this._back.targetOpacity = t.backOpacity
     this._back.transitionMs  = t.transitionMs
 
-    // Mid rotation after 45s
     if (nowMs - this.midSinceMs > MID_ROTATION_MS) {
       this._mid       = makeLayer(this._pickFrom(t.midPool, this._mid.scene as MidScene), t.midOpacity, t.transitionMs)
       this.midSinceMs = nowMs
@@ -136,11 +169,13 @@ export class Conductor {
   }
 
   reset(): void {
-    const t       = PHASE_TARGETS['sparse']
-    this._back    = makeLayer(this._pickFrom(t.backPool), t.backOpacity, 1000)
-    this._mid     = makeLayer(this._pickFrom(t.midPool),  t.midOpacity,  1000)
-    this._palette = this._pickFrom(t.palettePool)
-    this.midSinceMs  = 0
-    this.prevPhase   = null
+    const t              = PHASE_TARGETS['sparse']
+    this._back           = makeLayer(this._pickFrom(t.backPool), t.backOpacity, 1000)
+    this._mid            = makeLayer(this._pickFrom(t.midPool),  t.midOpacity,  1000)
+    this._palette        = this._pickFrom(t.palettePool)
+    this._backTransition = 'warp'
+    this._transitionDuration = t.transitionDuration
+    this.midSinceMs      = 0
+    this.prevPhase       = null
   }
 }
